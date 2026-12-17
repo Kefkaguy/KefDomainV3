@@ -21,6 +21,7 @@ use serde_json::{Value, json};
 use tokio::sync::{Mutex, watch};
 
 mod blender;
+mod intent;
 mod placement;
 mod spatial;
 
@@ -317,8 +318,42 @@ impl App {
             };
             self.phase("inference");
             let objects = &world.index.objects;
-            let sites =
+            let stage = stages.as_ref().and_then(|stages| stages.get(applied.len()));
+            let grounding = if let (Some(stage), Some(stages)) = (stage, stages.as_ref()) {
+                let names = stages
+                    .iter()
+                    .map(|stage| stage.name.as_str())
+                    .collect::<Vec<_>>();
+                let original = intent::stage_brief(&request.prompt, &names, applied.len());
+                match intent::ground(&world.index, original, &stage.task) {
+                    Ok(target) => target,
+                    Err(error) => {
+                        self.event(
+                            "rejected",
+                            format!("{}: {error:#}", stage.name),
+                            json!({"revision":world.revision}),
+                        );
+                        return Err(error);
+                    }
+                }
+            } else {
+                None
+            };
+            let mut sites =
                 selected_object.map_or_else(Vec::new, |object| world.index.surface_sites(object));
+            if let Some(target) = &grounding {
+                for anchor in std::iter::once(&target.first).chain(target.end.iter()) {
+                    if !world
+                        .index
+                        .anchors
+                        .iter()
+                        .chain(&sites)
+                        .any(|known| known.id == anchor.id)
+                    {
+                        sites.push(anchor.clone());
+                    }
+                }
+            }
             let mut object_ids = (0..objects.len()).collect::<Vec<_>>();
             let prompt = request.prompt.to_lowercase();
             object_ids.sort_by_key(|&id| {
@@ -332,7 +367,10 @@ impl App {
                 .anchors
                 .iter()
                 .filter(|a| {
-                    a.object.is_none()
+                    grounding.as_ref().is_some_and(|target| {
+                        a.id == target.first.id
+                            || target.end.as_ref().is_some_and(|end| end.id == a.id)
+                    }) || a.object.is_none()
                         || selected_object.is_some_and(|id| a.object == Some(id))
                         || selected_object.is_none()
                             && a.object.is_some_and(|id| {
@@ -356,6 +394,8 @@ impl App {
                 "object_count":objects.len(),"object_offset":offset,"focused_object":selected_object,
                 "objects":object_ids.iter().skip(offset).take(12).map(|&id|json!({"id":id,"object":objects[id]})).collect::<Vec<_>>(),
                 "anchors":anchor_rows,"survey_depths":world.index.survey.depths,
+                "required_start":grounding.as_ref().map(|target| &target.first),
+                "required_end":grounding.as_ref().and_then(|target|target.end.as_ref()),
                 "turn":step,"remaining":request.max_steps - step,
             });
             self.change(|s| {
@@ -423,7 +463,6 @@ impl App {
                 }
                 continue;
             }
-            let stage = stages.as_ref().and_then(|stages| stages.get(applied.len()));
             let task = stage.map_or_else(
                 || request.prompt.clone(),
                 |stage| {
@@ -500,6 +539,13 @@ impl App {
                         bail!("An object named {} already exists in Blender", part.name);
                     }
                     self.phase("solve");
+                    if let Some(target) = &grounding {
+                        let proposed = json!({"start":part.anchor,"end":part.end_anchor});
+                        target.bind(&mut part);
+                        self.event("grounded",format!("Bound {} to its requested geometry",part.name),json!({
+                            "proposed":proposed,"start":target.first,"end":target.end,"revision":world.revision,
+                        }));
+                    }
                     if !visible.contains(&part.anchor.as_str())
                         || part
                             .end_anchor
@@ -525,7 +571,7 @@ impl App {
                         };
                     let solution = json!({
                         "anchor":construction.anchor,"center":construction.center,"normal":construction.normal,
-                        "end":construction.end,"precision":construction.precision,"residual":construction.residual,
+                        "end":construction.end,"end_anchor":construction.end_anchor,"precision":construction.precision,"residual":construction.residual,
                         "depth":construction.depth,"radius_bound":construction.radius_bound,"revision":world.revision,
                     });
                     self.event(
@@ -591,6 +637,7 @@ struct Stage {
 
 const SYSTEM: &str = r##"You are the sole modeling planner for a live Blender workbench. Output one JSON object only. Execute only CURRENT TASK. Earlier parts in VERIFIED COMPLETED PARTS already exist. Use their named measured anchors if the current task attaches to them.
 Latest input is engine-measured world coordinates, surface normals, features, object bounds and anchor IDs.
+When required_start is provided, use exactly that anchor. When required_end is provided, use exactly that end_anchor. These anchors are already measured; proceed with the dimensions and shape without requesting another inspection. A span does not need a height. Use clearance zero unless the task specifies a gap.
 Use inspect with an object ID to obtain measured surface sectors such as bottom front left, plus sharp edge anchors. Inspect with a page number to browse more objects.
 Use XYZ data to choose the best anchor. Never generate positions, vertices, offsets, transforms or script code.
 Rust owns construction and performs constraint projection. Dimensions and nonnegative contact clearance are design scalars in Blender units.

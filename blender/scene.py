@@ -2,8 +2,34 @@ import hashlib
 import json
 import math
 import bpy
+from mathutils import Vector
 
 MAX_TRIANGLES = 400_000
+
+
+def center_rays(mesh, obj, transform):
+    axis = obj.get("kefdomain_normal")
+    rotation = Vector((0, 0, 1)).rotation_difference(Vector(axis)) if axis else None
+    inverse = rotation.inverted() if rotation else None
+    vertices = (inverse @ v.co for v in mesh.vertices) if inverse else (v.co for v in mesh.vertices)
+    minimum = [math.inf] * 3
+    maximum = [-math.inf] * 3
+    for vertex in vertices:
+        for axis in range(3):
+            minimum[axis] = min(minimum[axis], vertex[axis])
+            maximum[axis] = max(maximum[axis], vertex[axis])
+    center = Vector([(a + b) / 2 for a, b in zip(minimum, maximum)])
+    reach = max(maximum[i] - minimum[i] for i in range(3))
+    rays = []
+    for axis in range(3):
+        for sign in (1, -1):
+            outside = center.copy()
+            outside[axis] += sign * reach
+            local_origin = rotation @ outside if rotation else outside
+            local_center = rotation @ center if rotation else center
+            start, end = transform @ local_origin, transform @ local_center
+            rays.append([list(start), list((end-start).normalized())])
+    return rays
 
 
 def capture():
@@ -39,6 +65,7 @@ def capture():
                 "vertices": [list(transform @ vertex.co) for vertex in mesh.vertices],
                 "faces": [list(reversed(t.vertices)) if reverse else list(t.vertices) for t in mesh.loop_triangles],
                 "color": list(color) if color is not None else None,
+                "center_rays": center_rays(mesh, evaluated, transform),
             })
         finally:
             evaluated.to_mesh_clear()
@@ -63,6 +90,7 @@ def build(payload, initial):
         mesh.update()
         obj = bpy.data.objects.new(payload["name"], mesh)
         obj["kefdomain_operation"] = payload["operation"]
+        obj["kefdomain_normal"] = payload["normal"]
         material = bpy.data.materials.new(obj.name)
         material.diffuse_color = payload["color"]
         material.use_nodes = True

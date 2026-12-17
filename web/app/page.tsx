@@ -8,7 +8,7 @@ import type { EventEntry, Vec, Workspace } from "./types";
 const number = new Intl.NumberFormat("en-US");
 const clock = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
 const phases: Record<string,string> = {sync:"Reading Blender",inference:"Planning with XYZ",solve:"Projecting constraints",commit:"Verifying in Blender",idle:"Standing by"};
-const colors: Record<string,string> = {scene:"cyan",model:"violet",solver:"amber",committed:"green",rejected:"red",connection:"gray",run:"cyan",inspect:"cyan",blender:"amber"};
+const colors: Record<string,string> = {scene:"cyan",model:"violet",grounded:"cyan",solver:"amber",committed:"green",rejected:"red",connection:"gray",run:"cyan",inspect:"cyan",blender:"amber"};
 const example = "Add a teal cylinder called Collar to the top of the Cube, 0.8 units wide and 0.35 units tall.";
 const xyz = (p: Vec) => p.map(v=>v.toFixed(4));
 const metric = (value?: number) => value === undefined ? "—" : number.format(value);
@@ -83,7 +83,7 @@ export default function Workbench() {
   const connection = stream && Boolean(state?.blender.online);
   const model = stream ? state?.model : null;
   const latestSolver = state?.events.findLast(e => e.kind === "solver");
-  const events = state?.events.filter(e=>filter==="all" || ["solver","rejected","committed"].includes(e.kind)).slice().reverse() ?? [];
+  const events = state?.events.filter(e=>filter==="all" || ["grounded","solver","rejected","committed"].includes(e.kind)).slice().reverse() ?? [];
   const depthMax = Math.max(1,...(world?.survey.depths ?? []));
   const depths = world?.survey.depths.map((count,depth)=>({count,depth})).filter(d=>d.count > 0) ?? [];
 

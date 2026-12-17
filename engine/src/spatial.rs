@@ -64,6 +64,8 @@ pub struct Mesh {
     pub vertices: Vec<V>,
     pub faces: Vec<[usize; 3]>,
     pub color: Option<[f64; 4]>,
+    #[serde(default)]
+    pub center_rays: Vec<[V; 2]>,
 }
 
 #[derive(Clone, Copy)]
@@ -277,6 +279,7 @@ pub struct Object {
     pub bounds: Bounds,
     pub triangles: usize,
     pub sharp_edges: usize,
+    pub creases: usize,
 }
 
 #[derive(Clone, Serialize)]
@@ -398,7 +401,7 @@ impl Index {
                 };
                 length(b).total_cmp(&length(a)).then_with(|| a.cmp(b))
             });
-            for (direction, normal) in DIRECTIONS {
+            for (side, (direction, normal)) in DIRECTIONS.into_iter().enumerate() {
                 let target = bounds.center() + bounds.half() * normal;
                 let hit = surface
                     .iter()
@@ -430,14 +433,38 @@ impl Index {
                         feature: "surface",
                     });
                 }
+                if let Some(&[origin, direction_vec]) = mesh.center_rays.get(side)
+                    && let Some((triangle, distance)) = surface
+                        .iter()
+                        .filter_map(|triangle| {
+                            triangle.ray(origin, direction_vec).map(|d| (triangle, d))
+                        })
+                        .min_by(|(_, a), (_, b)| a.total_cmp(b))
+                {
+                    anchors.push(Anchor {
+                        id: format!("o{id}-{direction}-center"),
+                        object: Some(id),
+                        label: format!("{} {direction} center", mesh.name),
+                        point: origin + direction_vec * distance,
+                        normal: triangle.normal,
+                        feature: "surface center",
+                    });
+                }
             }
-            for (i, ([a, b], (normal, other, count))) in feature_edges.iter().take(8).enumerate() {
+            let mut crease_count = 0;
+            for (i, ([a, b], (normal, other, count))) in feature_edges.iter().enumerate() {
                 let point = (mesh.vertices[*a] + mesh.vertices[*b]) * 0.5;
                 let feature = match count {
                     1 => "boundary edge",
                     2 => "crease",
                     _ => "non-manifold edge",
                 };
+                if feature == "crease" {
+                    crease_count += 1;
+                }
+                if i >= 8 && (feature != "crease" || crease_count > 24) {
+                    continue;
+                }
                 let outward = (*normal + other.unwrap_or(*normal))
                     .try_normalize()
                     .unwrap_or(*normal);
@@ -455,6 +482,7 @@ impl Index {
                 bounds,
                 triangles: surface.len(),
                 sharp_edges: feature_edges.len(),
+                creases: crease_count,
             });
         }
         let tree = (!triangles.is_empty()).then(|| Node::build(&mut triangles, 0));

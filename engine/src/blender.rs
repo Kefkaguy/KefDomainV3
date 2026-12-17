@@ -5,10 +5,21 @@ use serde_json::{Value, json};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::TcpStream,
-    time::timeout,
+    time::{sleep, timeout},
 };
 
 use crate::{placement::Construction, spatial::Scene};
+
+const CAPTURE_FRAME: &str = "KEFDOMAIN_CAPTURE:";
+
+fn decode_capture(printed: &str) -> Result<Value> {
+    let frame = printed
+        .lines()
+        .rev()
+        .find_map(|line| line.strip_prefix(CAPTURE_FRAME))
+        .context("Blender MCP did not return a framed scene capture")?;
+    serde_json::from_str(frame).context("Blender MCP returned a malformed scene capture")
+}
 
 pub enum Edit {
     Applied {
@@ -26,7 +37,7 @@ impl Blender {
     async fn command(&self, payload: Value) -> Result<Value> {
         let literal = serde_json::to_string(&serde_json::to_string(&payload)?)?;
         let code = format!(
-            "{}\nprint(json.dumps(export_scene(json.loads({literal})), separators=(',', ':'), allow_nan=False))",
+            "{}\nimport sys\nresult = json.dumps(export_scene(json.loads({literal})), separators=(',', ':'), allow_nan=False)\nsys.stdout.write('\\n{CAPTURE_FRAME}' + result + '\\n')",
             include_str!("../../blender/scene.py")
         );
         let data = serde_json::to_vec(&json!({"type":"execute_code","params":{"code":code}}))?;
@@ -69,8 +80,7 @@ impl Blender {
                     .as_str()
                     .or_else(|| reply["result"].as_str())
                     .context("Blender MCP returned an unexpected response")?;
-                return serde_json::from_str(printed.trim())
-                    .context("Blender did not return a scene capture");
+                return decode_capture(printed);
             }
         })
         .await
@@ -78,9 +88,14 @@ impl Blender {
     }
 
     pub async fn snapshot(&self, known: Option<&str>) -> Result<Option<Scene>> {
-        let mut reply = self
-            .command(json!({"kind":"capture","known":known}))
-            .await?;
+        let payload = json!({"kind":"capture","known":known});
+        let mut reply = match self.command(payload.clone()).await {
+            Err(_) => {
+                sleep(Duration::from_millis(150)).await;
+                self.command(payload).await?
+            }
+            Ok(reply) => reply,
+        };
         if reply["unchanged"] == true {
             return Ok(None);
         }
@@ -98,7 +113,7 @@ impl Blender {
         let mut reply = self
             .command(json!({
                 "kind":"build","expected":expected,"geometry":part.geometry,
-                "name":part.name,"color":part.color,"operation":operation,
+            "name":part.name,"color":part.color,"operation":operation,"normal":part.normal,
                 "precision":part.precision,"residual":part.residual,
             }))
             .await?;
@@ -119,5 +134,19 @@ impl Blender {
             deviation,
             scene,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn framed_capture_ignores_blender_stdout() -> Result<()> {
+        let value = decode_capture(
+            "Executing handler\nKEFDOMAIN_CAPTURE:{\"unchanged\":true}\nHandler execution complete\n",
+        )?;
+        assert_eq!(value["unchanged"], true);
+        assert!(decode_capture("{\"unchanged\":true}\n").is_err());
+        Ok(())
     }
 }

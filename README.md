@@ -14,7 +14,7 @@ Open [the workbench](http://127.0.0.1:3000). Enable and start the MCP server in 
 
 The launcher selects Qwen3.5-4B Q6_K from `$env:USERPROFILE/AIModels/llama`. `-ModelFile` selects another GGUF. For a split model, pass the first shard. `-GpuLayers 0` starts CPU inference. A running local OpenAI-compatible inference server can be reused through `KEF_MODEL_URL`. It must expose `/models` and JSON-mode `/chat/completions`. The default URL is `http://127.0.0.1:8081/v1`. The Blender MCP and Rust port defaults are 9876 and 4710. Set `KEF_BLENDER_PORT` or `KEF_API_PORT` before launching to change them. Launcher logs are under `.runtime/`.
 
-Try asking for a small cylinder on top of the default Blender cube, then a sphere on top of that cylinder. The second stage receives the cylinder's measured surface from its post-commit revision. To inspect an unusual surface, the planner can ask for its edge anchors and measured sectors. Save the resulting scene in Blender.
+Try asking for a small cylinder on top of the default Blender cube, then a sphere on top of that cylinder. The second stage receives the cylinder's measured surface from its post-commit revision. For precise attachments, use names such as “Rail top front right sector”, “Bracket crease 3”, or “span from Lower Joint right to Upper Joint left”. Rust resolves those references from the live scene, pins them for the stage, and rejects missing or ambiguous targets before sending geometry to Blender. A span derives its length from the two measured endpoints. Save the resulting scene in Blender.
 
 ## V2 diagnosis and V3 design
 
@@ -55,3 +55,5 @@ npm --prefix web run build
 The synthetic precision test places 512 targets on transformed closed facets at tolerances from `1e-3` to `1e-5` Blender units. It independently checks closest points, surface normals, the adaptive bound, solver residual and the base center after float32 conversion. This fixture is separate from the reported V2 benchmark.
 
 The live smoke test uses Blender 4.5, the installed MCP add-on and Qwen3.5-4B Q6_K. Starting from the default cube, it verifies a cylinder and sphere in separate revisions at `0.0001` tolerance, with both measured Blender mesh round-trip errors below `6e-8` units.
+
+The complex transfer-station fixture starts with 41 evaluated meshes and 36,968 triangles. Its eight placement requests include an oriented face center, two measured sectors, a crease, a dependent anchor and a two-ended span. The activity log records the model's proposal, the exact anchors Rust bound, and both endpoint coordinates when applicable.

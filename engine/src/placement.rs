@@ -21,6 +21,7 @@ pub struct Part {
     pub anchor: String,
     pub width: f64,
     pub depth: f64,
+    #[serde(default)]
     pub height: f64,
     #[serde(default)]
     pub clearance: f64,
@@ -43,6 +44,7 @@ pub struct Construction {
     pub center: V,
     pub normal: V,
     pub end: Option<V>,
+    pub end_anchor: Option<Anchor>,
     pub depth: usize,
     pub radius_bound: f64,
     pub residual: f64,
@@ -215,9 +217,10 @@ pub fn construct(
         "Part name must contain 1–64 characters"
     );
     ensure!(
-        [part.width, part.depth, part.height]
+        [part.width, part.depth]
             .iter()
-            .all(|x| x.is_finite() && (1e-6..=1e5).contains(x)),
+            .all(|x| x.is_finite() && (1e-6..=1e5).contains(x))
+            && (part.end_anchor.is_some() || (1e-6..=1e5).contains(&part.height)),
         "Dimensions must be between 0.000001 and 100,000 Blender units"
     );
     ensure!(
@@ -234,7 +237,7 @@ pub fn construct(
     let (mut depth, mut radius_bound) = index.localize(&anchor, precision);
     let mut height = part.height;
     let mut normal = anchor.normal;
-    let end = if let Some(id) = part.end_anchor {
+    let end_anchor = if let Some(id) = part.end_anchor {
         let end = index
             .anchors
             .iter()
@@ -250,10 +253,11 @@ pub fn construct(
             .context("Span anchors must be distinct")?;
         height = delta.length() - 2.0 * part.clearance;
         ensure!(height > precision, "Span has no room after clearance");
-        Some(end.point)
+        Some(end.clone())
     } else {
         None
     };
+    let end = end_anchor.as_ref().map(|anchor| anchor.point);
     ensure!(
         radius_bound <= precision,
         "Adaptive XYZ could not reach the requested precision"
@@ -299,6 +303,7 @@ pub fn construct(
         center,
         normal,
         end,
+        end_anchor,
         depth,
         radius_bound,
         residual,
@@ -369,6 +374,7 @@ mod tests {
                 vertices,
                 faces,
                 color: None,
+                center_rays: Vec::new(),
             }],
         };
         let mut index = Index::new(&scene)?;
