@@ -7,8 +7,8 @@ import type { EventEntry, Vec, Workspace } from "./types";
 
 const number = new Intl.NumberFormat("en-US");
 const clock = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
-const phases: Record<string,string> = {sync:"Reading Blender",inference:"Planning with XYZ",solve:"Projecting constraints",commit:"Verifying in Blender",idle:"Standing by"};
-const colors: Record<string,string> = {scene:"cyan",model:"violet",grounded:"cyan",solver:"amber",committed:"green",rejected:"red",connection:"gray",run:"cyan",inspect:"cyan",blender:"amber"};
+const phases: Record<string,string> = {sync:"Reading Blender",inference:"Planning with XYZ",solve:"Projecting constraints",commit:"Verifying in Blender",render:"Rendering in Blender",idle:"Standing by"};
+const colors: Record<string,string> = {scene:"cyan",model:"violet",design:"violet",grounded:"cyan",solver:"amber",committed:"green",rejected:"red",connection:"gray",run:"cyan",inspect:"cyan",blender:"amber"};
 const example = "Add a teal cylinder called Collar to the top of the Cube, 0.8 units wide and 0.35 units tall.";
 const xyz = (p: Vec) => p.map(v=>v.toFixed(4));
 const metric = (value?: number) => value === undefined ? "—" : number.format(value);
@@ -39,6 +39,7 @@ export default function Workbench() {
   const [prompt,setPrompt] = useState("");
   const [precision,setPrecision] = useState("0.0001");
   const [maxSteps,setMaxSteps] = useState("12");
+  const [studio,setStudio] = useState(false);
   const [actionError,setActionError] = useState("");
   const [pending,setPending] = useState(false);
   const [filter,setFilter] = useState("all");
@@ -65,7 +66,7 @@ export default function Workbench() {
     try {
       const response = await fetch(`/engine/${action}`,{
         method:"POST",headers:{"Content-Type":"application/json","x-kefdomain-request":"web"},
-        body: action === "run" ? JSON.stringify({prompt,precision:Number(precision),max_steps:Number(maxSteps)}) : undefined,
+        body: action === "run" ? JSON.stringify({prompt,precision:Number(precision),max_steps:Number(maxSteps),studio}) : undefined,
       });
       if (!response.ok) {
         const detail = await response.json().catch(()=>null);
@@ -164,6 +165,7 @@ export default function Workbench() {
               <label>Precision<select value={precision} onChange={e=>setPrecision(e.target.value)}>
                 <option value="0.001">0.001</option><option value="0.0001">0.0001</option><option value="0.00001">0.00001</option><option value="0.000001">0.000001</option>
               </select></label>
+              <label>Mode<select value={studio ? "studio" : "construction"} onChange={e=>setStudio(e.target.value==="studio")}><option value="construction">Construction</option><option value="studio">Scene studio</option></select></label>
               <label>Max steps<input type="number" min={1} max={40} value={maxSteps} onChange={e=>setMaxSteps(e.target.value)} required /></label>
               {running ? <button type="button" className="run-button stop-button" disabled={pending} onClick={()=>void send("stop")}><Square size={14} /> Stop run</button>
                 : <button className="run-button" type="submit" disabled={pending || !prompt.trim() || !connection || !model}><Play size={15} fill="currentColor" /> Run build</button>}

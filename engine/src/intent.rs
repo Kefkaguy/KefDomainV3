@@ -428,11 +428,21 @@ mod tests {
             shape: Shape::Cylinder,
             anchor: "origin".into(),
             width: 0.15,
-            depth: 0.15,
+            depth: Some(0.15),
             height: 0.0,
             clearance: 1.0,
             color: None,
             end_anchor: None,
+            profile: None,
+            finish: None,
+            yaw: 0.0,
+            pitch: 0.0,
+            roll: 0.0,
+            segments: None,
+            rings: None,
+            custom: None,
+            modifiers: Vec::new(),
+            repeat: None,
         };
         span.bind(&mut proposal);
         let built = construct(&index, proposal, 1e-5, &[])?;
