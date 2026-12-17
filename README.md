@@ -37,10 +37,19 @@ The construction contact position projects a movable part center against a pinne
 
 ## Current scope
 
-- Add boxes, cylinders, cones and spheres on measured surfaces, feature anchors or scene datums. Two-anchor spans derive their axis and length from measured endpoints.
+- Add boxes, cylinders, cones, spheres and revolved profile meshes on measured surfaces, feature anchors or scene datums. Two-anchor spans derive their axis and length from measured endpoints.
+- For an open-ended artistic brief, the planner can describe its visual direction before construction. It can select yaw, facet count, a custom lathe cross-section and material finish. Profiles can describe solid forms or hollow vessels. Finish supports roughness, metallic response and emission. Rust validates the profile and placement before sending anything to Blender.
 - Use world-space evaluated Blender meshes, including supported evaluated instances. Rust computes normals from transformed triangle winding and identifies crease, boundary and non-manifold edges.
 - Keep one Rust-controlled plan with one local model. Blender edits advance the plan only after a verified commit. External scene edits trigger re-indexing, and a stale commit returns the new scene to the planner.
-- The current modeling actions are additive. The app has text briefs, placement constraints and a capped scene survey. Global collision and structural simulation, mesh surgery and image input are outside the implemented action set.
+- Construction adds mesh objects. It supports optional bevel and subdivision, and Boolean operations on the new mesh using a named existing operand. Blender evaluates these operations and checks the measured support plane and span before committing. The solver does not perform global collision or structural simulation.
+
+## Scene studio
+
+Choose **Scene studio** beside the construction brief for an autonomous local-model run. It designs the composition, proposes each mesh against the current measured scene, and sets the camera and lighting. The model can supply indexed local vertices and faces, polygon extrusions and insets, loft sections, and polygon sweeps along a polyline or cubic Bézier curve. It chooses primitive resolution, lathe profiles, yaw, pitch, roll, measured face samples and optional planar repetition. Rust resolves the contacts, applies the placement projection and checks precision. Blender uses a typed material description with metallic, roughness, emission, transmission, coat, subsurface, IOR, alpha and procedural color, roughness or bump.
+
+Studio archives raw model requests and responses, Blender MCP operations, generated geometry, verification and render metrics in `.runtime/studio/<run-id>/`. Set `KEF_STUDIO_DIR` before launching to choose a different destination. The model's plan selects each construction method and support face. Its mesh proposal supplies the shape data and UV coordinates. Rust evaluates the specified faces before Blender can commit, and supplies measured samples the model can use when a UV misses. Rust also fits the model-selected objects within its requested camera framing. Blender renders a preview and measures whole-image and focal-region luminance.
+
+Set `KEF_STUDIO_REVIEW_URL` to a separate local model endpoint for independent review. Studio attaches the preview when the reviewing server advertises image input. The reviewer can revise the shot, adjust materials on meshes created by the current run, and request one additional detail using measured geometry. If the revised preview is still underexposed, Studio requests a lighting correction and renders it to check for an improvement. Studio records these decisions before saving the final PNG and Blender file. Repetition creates verified copies in a mesh. Shared Blender datablock instancing is outside this operation.
 
 ## Verification
 

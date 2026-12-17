@@ -2,25 +2,97 @@ use anyhow::{Context, Result, bail, ensure};
 use glam::{DQuat, DVec3 as V};
 use serde::{Deserialize, Serialize};
 
-use crate::spatial::{Anchor, Index};
+use crate::{
+    geometry::{self, Custom},
+    spatial::{Anchor, Index},
+};
 
-#[derive(Clone, Copy, Deserialize)]
+#[derive(Clone, Copy, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Shape {
     Box,
     Cylinder,
     Sphere,
     Cone,
+    Lathe,
+    Custom,
 }
 
-#[derive(Clone, Deserialize)]
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Profile {
+    pub segments: usize,
+    pub points: Vec<[f64; 2]>,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Finish {
+    pub roughness: f64,
+    pub metallic: f64,
+    #[serde(default)]
+    pub emission: f64,
+    #[serde(default)]
+    pub transmission: f64,
+    #[serde(default)]
+    pub coat: f64,
+    #[serde(default)]
+    pub subsurface: f64,
+    pub ior: Option<f64>,
+    pub alpha: Option<f64>,
+    pub texture: Option<Texture>,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Texture {
+    pub scale: f64,
+    pub roughness_variation: f64,
+    pub bump: f64,
+    pub secondary_color: Option<String>,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Modifier {
+    Bevel {
+        width: f64,
+        segments: usize,
+    },
+    Subdivision {
+        levels: usize,
+        smooth: bool,
+    },
+    Boolean {
+        operation: BooleanOperation,
+        operand: String,
+    },
+}
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BooleanOperation {
+    Union,
+    Intersect,
+    Difference,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct Repeat {
+    pub count: usize,
+    pub spacing: [f64; 2],
+}
+
+#[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Part {
+    #[serde(default)]
     pub name: String,
     pub shape: Shape,
+    #[serde(default)]
     pub anchor: String,
     pub width: f64,
-    pub depth: f64,
+    pub depth: Option<f64>,
     #[serde(default)]
     pub height: f64,
     #[serde(default)]
@@ -29,6 +101,22 @@ pub struct Part {
     pub color: Option<String>,
     #[serde(default)]
     pub end_anchor: Option<String>,
+    #[serde(default)]
+    pub profile: Option<Profile>,
+    #[serde(default)]
+    pub finish: Option<Finish>,
+    #[serde(default)]
+    pub yaw: f64,
+    #[serde(default)]
+    pub pitch: f64,
+    #[serde(default)]
+    pub roll: f64,
+    pub segments: Option<usize>,
+    pub rings: Option<usize>,
+    pub custom: Option<Custom>,
+    #[serde(default)]
+    pub modifiers: Vec<Modifier>,
+    pub repeat: Option<Repeat>,
 }
 
 #[derive(Serialize)]
@@ -49,7 +137,10 @@ pub struct Construction {
     pub radius_bound: f64,
     pub residual: f64,
     pub precision: f64,
-    pub color: [f64; 4],
+    pub color: Option<[f64; 4]>,
+    pub finish: Option<Finish>,
+    pub modifiers: Vec<Modifier>,
+    pub clearance: f64,
 }
 
 // Müller et al., section 3.3, equations 8 and 9. Zero weight pins a point.
@@ -152,15 +243,13 @@ fn prism(sides: usize, radius_top: f64) -> Geometry {
     Geometry { vertices, faces }
 }
 
-fn sphere() -> Geometry {
-    const SIDES: usize = 32;
-    const RINGS: usize = 16;
+fn sphere(sides: usize, rings: usize) -> Geometry {
     let mut vertices = vec![V::NEG_Z * 0.5];
     let mut faces = Vec::new();
-    for i in 1..RINGS {
-        let latitude = std::f64::consts::PI * (i as f64 / RINGS as f64 - 0.5);
-        for j in 0..SIDES {
-            let t = std::f64::consts::TAU * j as f64 / SIDES as f64;
+    for i in 1..rings {
+        let latitude = std::f64::consts::PI * (i as f64 / rings as f64 - 0.5);
+        for j in 0..sides {
+            let t = std::f64::consts::TAU * j as f64 / sides as f64;
             vertices.push(
                 V::new(
                     t.cos() * latitude.cos(),
@@ -172,21 +261,123 @@ fn sphere() -> Geometry {
     }
     let top = vertices.len();
     vertices.push(V::Z * 0.5);
-    for j in 0..SIDES {
-        let next = (j + 1) % SIDES;
+    for j in 0..sides {
+        let next = (j + 1) % sides;
         faces.push(vec![0, next + 1, j + 1]);
-        for i in 0..RINGS - 2 {
-            let a = 1 + i * SIDES;
-            faces.push(vec![a + j, a + next, a + next + SIDES, a + j + SIDES]);
+        for i in 0..rings - 2 {
+            let a = 1 + i * sides;
+            faces.push(vec![a + j, a + next, a + next + sides, a + j + sides]);
         }
-        let a = 1 + (RINGS - 2) * SIDES;
+        let a = 1 + (rings - 2) * sides;
         faces.push(vec![a + j, a + next, top]);
     }
     Geometry { vertices, faces }
 }
 
-fn color(value: Option<&str>) -> Result<[f64; 4]> {
-    let value = value.unwrap_or("#8baedc");
+fn lathe(profile: Profile) -> Result<Geometry> {
+    let Profile { segments, points } = profile;
+    let mut points = points;
+    if points.len() > 1 && points.first() == points.last() {
+        points.pop();
+    }
+    ensure!(
+        (8..=96).contains(&segments) && (3..=48).contains(&points.len()),
+        "A lathe needs 3–48 profile points and 8–96 radial segments"
+    );
+    ensure!(
+        points.iter().flatten().all(|x| (0.0..=1.0).contains(x)),
+        "Profile coordinates must be normalized to 0–1"
+    );
+    ensure!(
+        points.iter().any(|p| p[0] == 0.0)
+            && points.iter().any(|p| p[0] == 1.0)
+            && points.iter().any(|p| p[1] == 1.0),
+        "Profile must reach height 0 and 1 and radius 1"
+    );
+    let edges = points
+        .iter()
+        .copied()
+        .zip(points.iter().copied().cycle().skip(1))
+        .collect::<Vec<_>>();
+    let cross = |a: [f64; 2], b: [f64; 2], p: [f64; 2]| {
+        (b[1] - a[1]) * (p[0] - a[0]) - (b[0] - a[0]) * (p[1] - a[1])
+    };
+    let intersects = |a, b, c, d| {
+        let on = |x: [f64; 2], y: [f64; 2], p: [f64; 2]| {
+            cross(x, y, p).abs() <= 1e-12
+                && (0..2).all(|i| p[i] >= x[i].min(y[i]) - 1e-12 && p[i] <= x[i].max(y[i]) + 1e-12)
+        };
+        let opposite = |u: f64, v: f64| (u < -1e-12 && v > 1e-12) || (u > 1e-12 && v < -1e-12);
+        on(a, b, c)
+            || on(a, b, d)
+            || on(c, d, a)
+            || on(c, d, b)
+            || (opposite(cross(a, b, c), cross(a, b, d))
+                && opposite(cross(c, d, a), cross(c, d, b)))
+    };
+    for (i, &(a, b)) in edges.iter().enumerate() {
+        ensure!(a != b, "Profile contains a repeated consecutive point");
+        let (c, d) = edges[(i + 1) % edges.len()];
+        ensure!(
+            b == c
+                && !(cross(a, b, d).abs() <= 1e-12
+                    && (0..2).map(|k| (b[k] - a[k]) * (d[k] - b[k])).sum::<f64>() < 0.0),
+            "Profile doubles back on itself"
+        );
+        for (j, &(c, d)) in edges.iter().enumerate().skip(i + 2) {
+            if i == 0 && j == edges.len() - 1 {
+                continue;
+            }
+            ensure!(
+                !intersects(a, b, c, d),
+                "Lathe profile crosses or touches itself"
+            );
+        }
+    }
+    let signed_area = edges
+        .iter()
+        .map(|&(a, b)| cross([0.0, 0.0], a, b))
+        .sum::<f64>();
+    ensure!(signed_area.abs() > 1e-12, "Lathe profile has no area");
+    let mut vertices = Vec::new();
+    let mut rings = Vec::new();
+    for [height, radius] in points {
+        let start = vertices.len();
+        let count = if radius == 0.0 { 1 } else { segments };
+        for i in 0..count {
+            let angle = std::f64::consts::TAU * i as f64 / segments as f64;
+            vertices.push(V::new(
+                radius * 0.5 * angle.cos(),
+                radius * 0.5 * angle.sin(),
+                height - 0.5,
+            ));
+        }
+        rings.push((start, count));
+    }
+    let mut faces = Vec::new();
+    for i in 0..rings.len() {
+        let (a, ac) = rings[i];
+        let (b, bc) = rings[(i + 1) % rings.len()];
+        if ac == 1 && bc == 1 {
+            continue;
+        }
+        for j in 0..segments {
+            let k = (j + 1) % segments;
+            let mut face = match (ac, bc) {
+                (1, _) => vec![a, b + k, b + j],
+                (_, 1) => vec![a + j, a + k, b],
+                _ => vec![a + j, a + k, b + k, b + j],
+            };
+            if signed_area < 0.0 {
+                face.reverse();
+            }
+            faces.push(face);
+        }
+    }
+    Ok(Geometry { vertices, faces })
+}
+
+pub fn color(value: &str) -> Result<[f64; 4]> {
     let hex = value
         .strip_prefix('#')
         .context("Color must be a six-digit hex value")?;
@@ -206,18 +397,53 @@ fn color(value: Option<&str>) -> Result<[f64; 4]> {
     Ok([linear(16), linear(8), linear(0), 1.0])
 }
 
+impl Finish {
+    pub(crate) fn validate(&self) -> Result<()> {
+        ensure!(
+            (0.0..=1.0).contains(&self.roughness)
+                && (0.0..=1.0).contains(&self.metallic)
+                && (0.0..=50.0).contains(&self.emission),
+            "Material finish is outside the supported range"
+        );
+        ensure!(
+            [self.transmission, self.coat, self.subsurface]
+                .iter()
+                .all(|x| (0.0..=1.0).contains(x))
+                && self.ior.is_none_or(|n| (1.0..=4.0).contains(&n))
+                && self.alpha.is_none_or(|n| (0.0..=1.0).contains(&n)),
+            "Optical finish is outside the supported range"
+        );
+        if let Some(texture) = &self.texture {
+            ensure!(
+                (1e-4..=1e4).contains(&texture.scale)
+                    && (0.0..=1.0).contains(&texture.bump)
+                    && (0.0..=1.0).contains(&texture.roughness_variation),
+                "Invalid procedural texture parameters"
+            );
+            if let Some(value) = texture.secondary_color.as_deref() {
+                color(value)?;
+            }
+        }
+        Ok(())
+    }
+}
+
 pub fn construct(
     index: &Index,
     part: Part,
     precision: f64,
     sites: &[Anchor],
 ) -> Result<Construction> {
+    let part_depth = part
+        .depth
+        .or_else(|| matches!(part.shape, Shape::Lathe).then_some(part.width))
+        .context("A depth is required for this shape")?;
     ensure!(
         !part.name.trim().is_empty() && part.name.chars().count() <= 64,
         "Part name must contain 1–64 characters"
     );
     ensure!(
-        [part.width, part.depth]
+        [part.width, part_depth]
             .iter()
             .all(|x| x.is_finite() && (1e-6..=1e5).contains(x))
             && (part.end_anchor.is_some() || (1e-6..=1e5).contains(&part.height)),
@@ -226,6 +452,42 @@ pub fn construct(
     ensure!(
         (0.0..=1e5).contains(&part.clearance),
         "Clearance is out of range"
+    );
+    ensure!(
+        [part.yaw, part.pitch, part.roll]
+            .iter()
+            .all(|angle| (-360.0..=360.0).contains(angle)),
+        "Orientation angles must be in degrees within ±360"
+    );
+    ensure!(
+        part.end_anchor.is_none() || (part.pitch == 0.0 && part.roll == 0.0),
+        "The two measured span endpoints define pitch and roll"
+    );
+    if let Some(finish) = &part.finish {
+        finish.validate()?;
+    }
+    ensure!(
+        matches!(part.shape, Shape::Lathe) == part.profile.is_some(),
+        "A lathe requires a profile, which applies only to that shape"
+    );
+    ensure!(
+        matches!(part.shape, Shape::Custom) == part.custom.is_some(),
+        "Custom topology applies only to a custom shape"
+    );
+    let segments = part.segments.unwrap_or(32);
+    let rings = part.rings.unwrap_or(16);
+    ensure!(
+        (3..=128).contains(&segments) && (2..=96).contains(&rings),
+        "Radial resolution is outside the topology budget"
+    );
+    ensure!(
+        part.rings.is_none() || matches!(part.shape, Shape::Sphere),
+        "Only a sphere uses rings"
+    );
+    ensure!(
+        part.segments.is_none()
+            || matches!(part.shape, Shape::Cylinder | Shape::Cone | Shape::Sphere),
+        "Segments apply to cylinder, cone and sphere geometry"
     );
     let anchor = index
         .anchors
@@ -262,7 +524,8 @@ pub fn construct(
         radius_bound <= precision,
         "Adaptive XYZ could not reach the requested precision"
     );
-    let (center, mut residual) = solve(anchor.point, normal, height, part.clearance, precision)?;
+    let (mut center, mut residual) =
+        solve(anchor.point, normal, height, part.clearance, precision)?;
     if let Some(end) = end {
         residual = residual.max((center + normal * (height / 2.0 + part.clearance)).distance(end));
         ensure!(
@@ -270,14 +533,68 @@ pub fn construct(
             "Span is outside its precision target"
         );
     }
+    ensure!(part.modifiers.len() <= 5, "Modifier stack is too long");
+    for modifier in &part.modifiers {
+        match modifier {
+            Modifier::Bevel { width, segments } => ensure!(
+                width.is_finite()
+                    && *width > 0.0
+                    && *width < part.width.max(part_depth).max(height)
+                    && (1..=8).contains(segments),
+                "Invalid bevel width or segments"
+            ),
+            Modifier::Subdivision { levels, .. } => ensure!(
+                (1..=2).contains(levels),
+                "Subdivision levels must be between 1 and 2"
+            ),
+            Modifier::Boolean { operand, .. } => ensure!(
+                index.objects.iter().any(|object| object.name == *operand),
+                "Boolean operand must name an evaluated scene mesh"
+            ),
+        }
+    }
     let mut geometry = match part.shape {
         Shape::Box => prism(4, 1.0),
-        Shape::Cylinder => prism(32, 1.0),
-        Shape::Cone => prism(32, 0.0),
-        Shape::Sphere => sphere(),
+        Shape::Cylinder => prism(segments, 1.0),
+        Shape::Cone => prism(segments, 0.0),
+        Shape::Sphere => sphere(segments, rings),
+        Shape::Lathe => lathe(part.profile.context("Lathe profile is missing")?)?,
+        Shape::Custom => geometry::build(part.custom.context("Custom topology is missing")?)?,
     };
-    let rotation = DQuat::from_rotation_arc(V::Z, normal);
-    let scale = V::new(part.width, part.depth, height);
+    let rotation = DQuat::from_rotation_arc(V::Z, normal)
+        * DQuat::from_euler(
+            glam::EulerRot::ZYX,
+            part.yaw.to_radians(),
+            part.pitch.to_radians(),
+            part.roll.to_radians(),
+        );
+    let scale = V::new(part.width, part_depth, height);
+    if end.is_none()
+        && (matches!(part.shape, Shape::Custom) || part.pitch != 0.0 || part.roll != 0.0)
+    {
+        let min = geometry
+            .vertices
+            .iter()
+            .map(|p| (rotation * (*p * scale)).dot(normal))
+            .fold(f64::INFINITY, f64::min);
+        let mut support = V::ZERO;
+        let mut count = 0;
+        for &p in &geometry.vertices {
+            let world = rotation * (p * scale);
+            if (world.dot(normal) - min).abs() <= precision * 0.125 {
+                support += world;
+                count += 1;
+            }
+        }
+        ensure!(count > 0, "No measurable support exists on this shape");
+        let support = support / count as f64;
+        let (placed, residual) = solve(anchor.point, normal, 0.0, part.clearance, precision)?;
+        center = placed - support;
+        ensure!(
+            residual <= precision,
+            "Tilted support could not be projected to the anchor"
+        );
+    }
     for p in &mut geometry.vertices {
         *p = center + rotation * (*p * scale);
         // Blender meshes use float32 coordinates. Do not certify an edit Blender cannot represent.
@@ -285,6 +602,51 @@ pub fn construct(
             p.distance(p.as_vec3().as_dvec3()) + residual <= precision,
             "Blender mesh quantization would exceed this precision"
         );
+    }
+    if let Some(repeat) = part.repeat {
+        ensure!(
+            (2..=24).contains(&repeat.count)
+                && end.is_none()
+                && geometry.vertices.len() * repeat.count <= 25_000
+                && geometry.faces.len() * repeat.count <= 30_000,
+            "Invalid repetition count or mesh budget"
+        );
+        let direction =
+            DQuat::from_rotation_arc(V::Z, normal) * DQuat::from_rotation_z(part.yaw.to_radians());
+        let offset = direction * V::new(repeat.spacing[0], repeat.spacing[1], 0.0);
+        ensure!(
+            offset.is_finite() && offset.length() > precision,
+            "Repetition spacing must be finite and nonzero"
+        );
+        let vertices = geometry.vertices.clone();
+        let faces = geometry.faces.clone();
+        for i in 1..repeat.count {
+            let delta = offset * i as f64;
+            if let Some(object) = anchor.object {
+                let candidate = anchor.point + delta;
+                let (point, copy_normal) = index
+                    .surface(candidate, object)
+                    .context("Repeated anchor left the surface")?;
+                ensure!(
+                    point.distance(candidate) <= precision && copy_normal.dot(normal) > 0.999,
+                    "Repeated anchor is off the original contact plane"
+                );
+            }
+            let start = geometry.vertices.len();
+            for local in &vertices {
+                let p = *local + delta;
+                ensure!(
+                    p.distance(p.as_vec3().as_dvec3()) + residual <= precision,
+                    "Repeated mesh exceeds float32 tolerance"
+                );
+                geometry.vertices.push(p);
+            }
+            geometry.faces.extend(
+                faces
+                    .iter()
+                    .map(|face| face.iter().map(|i| i + start).collect()),
+            );
+        }
     }
     if let Some(object) = anchor.object
         && anchor.feature.starts_with("surface")
@@ -308,7 +670,10 @@ pub fn construct(
         radius_bound,
         residual,
         precision,
-        color: color(part.color.as_deref())?,
+        color: part.color.as_deref().map(color).transpose()?,
+        finish: part.finish,
+        modifiers: part.modifiers,
+        clearance: part.clearance,
     })
 }
 
@@ -316,7 +681,61 @@ pub fn construct(
 mod tests {
     use super::*;
     use crate::spatial::{Mesh, Scene};
-    use std::collections::BTreeSet;
+    use std::collections::{BTreeSet, HashMap};
+
+    #[test]
+    fn lathe_hollow_shell_and_solid_have_closed_consistent_winding() -> Result<()> {
+        let solid = vec![[0., 0.], [0., 1.], [0.28, 0.48], [1., 0.83], [1., 0.]];
+        let hollow = vec![
+            [0., 0.4],
+            [0., 0.78],
+            [0.7, 1.],
+            [1., 0.84],
+            [1., 0.74],
+            [0.7, 0.89],
+            [0.12, 0.4],
+        ];
+        for points in [solid, hollow] {
+            for reverse in [false, true] {
+                let points = if reverse {
+                    points.iter().rev().copied().collect()
+                } else {
+                    points.clone()
+                };
+                let geometry = lathe(Profile {
+                    segments: 24,
+                    points,
+                })?;
+                let mut edges = HashMap::<(usize, usize), (usize, i32)>::new();
+                let mut volume = 0.0;
+                for face in geometry.faces {
+                    for i in 0..face.len() {
+                        let a = face[i];
+                        let b = face[(i + 1) % face.len()];
+                        let winding = edges.entry((a.min(b), a.max(b))).or_default();
+                        winding.0 += 1;
+                        winding.1 += if a < b { 1 } else { -1 };
+                    }
+                    let origin = geometry.vertices[face[0]];
+                    for pair in face[1..].windows(2) {
+                        volume += origin
+                            .dot(geometry.vertices[pair[0]].cross(geometry.vertices[pair[1]]))
+                            / 6.0;
+                    }
+                }
+                assert!(edges.values().all(|&winding| winding == (2, 0)));
+                assert!(volume > 0.0);
+            }
+        }
+        assert!(
+            lathe(Profile {
+                segments: 24,
+                points: vec![[0., 0.], [1., 1.], [1., 0.], [0., 1.]]
+            })
+            .is_err()
+        );
+        Ok(())
+    }
     #[test]
     fn page_four_weighted_distance_and_pin() -> Result<()> {
         for weights in [[1.0, 3.0], [0.0, 3.0]] {
@@ -413,11 +832,21 @@ mod tests {
                     shape: Shape::Box,
                     anchor: anchor.id,
                     width: 0.04,
-                    depth: 0.02,
+                    depth: Some(0.02),
                     height: 0.1,
                     clearance: 0.0,
                     color: None,
                     end_anchor: None,
+                    profile: None,
+                    finish: None,
+                    yaw: 0.0,
+                    pitch: 0.0,
+                    roll: 0.0,
+                    segments: None,
+                    rings: None,
+                    custom: None,
+                    modifiers: Vec::new(),
+                    repeat: None,
                 },
                 tolerance,
                 &[],

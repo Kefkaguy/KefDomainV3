@@ -34,7 +34,8 @@ pub enum Edit {
 pub struct Blender(pub String);
 
 impl Blender {
-    async fn command(&self, payload: Value) -> Result<Value> {
+    pub(super) async fn command(&self, payload: Value) -> Result<Value> {
+        let time_limit = if payload["kind"] == "shot" { 150 } else { 50 };
         let literal = serde_json::to_string(&serde_json::to_string(&payload)?)?;
         let code = format!(
             "{}\nimport sys\nresult = json.dumps(export_scene(json.loads({literal})), separators=(',', ':'), allow_nan=False)\nsys.stdout.write('\\n{CAPTURE_FRAME}' + result + '\\n')",
@@ -45,7 +46,7 @@ impl Blender {
             .await
             .context("Blender MCP connection timed out")?
             .context("Blender MCP is offline. Start the server in Blender's MCP sidebar.")?;
-        timeout(Duration::from_secs(50), async {
+        timeout(Duration::from_secs(time_limit), async {
             socket.write_all(&data).await?;
             let mut buf = Vec::new();
             let mut chunk = vec![0; 64 * 1024];
@@ -114,6 +115,9 @@ impl Blender {
             .command(json!({
                 "kind":"build","expected":expected,"geometry":part.geometry,
             "name":part.name,"color":part.color,"operation":operation,"normal":part.normal,
+            "finish":part.finish,
+            "modifiers":part.modifiers,"anchor_point":part.anchor.point,"span_end":part.end,
+            "clearance":part.clearance,
                 "precision":part.precision,"residual":part.residual,
             }))
             .await?;

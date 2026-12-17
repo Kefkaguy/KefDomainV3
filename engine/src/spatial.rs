@@ -545,6 +545,34 @@ impl Index {
             .map(|h| (h.point, h.triangle.normal))
     }
 
+    pub fn relative_site(&self, object: usize, face: &str, uv: [f64; 2]) -> Option<Anchor> {
+        if uv.iter().any(|p| !(-1.0..=1.0).contains(p)) {
+            return None;
+        }
+        let tree = self.tree.as_ref()?;
+        let mesh = self.objects.get(object)?;
+        let side = DIRECTIONS.iter().position(|(name, _)| *name == face)?;
+        let axis = side / 2;
+        let normal = DIRECTIONS[side].1;
+        let (u, v) = [(1, 2), (0, 2), (0, 1)][axis];
+        let half = mesh.bounds.half();
+        let mut origin =
+            mesh.bounds.center() + normal * (half[axis] + half.max_element().max(1e-8));
+        origin[u] += uv[0] * half[u];
+        origin[v] += uv[1] * half[v];
+        let mut hit = None;
+        tree.axis_ray(&self.triangles, origin, -normal, axis, object, &mut hit);
+        let hit = hit?;
+        Some(Anchor {
+            id: format!("o{object}-{face}-{}-{}", uv[0].to_bits(), uv[1].to_bits()),
+            object: Some(object),
+            label: format!("{} {face} ({:.3}, {:.3})", mesh.name, uv[0], uv[1]),
+            point: hit.point,
+            normal: hit.triangle.normal,
+            feature: "surface sample",
+        })
+    }
+
     pub fn surface_sites(&self, object: usize) -> Vec<Anchor> {
         let (Some(tree), Some(mesh)) = (&self.tree, self.objects.get(object)) else {
             return Vec::new();
