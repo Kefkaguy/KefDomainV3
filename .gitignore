@@ -1,0 +1,7 @@
+/target/
+/web/node_modules/
+/web/.next/
+/web/.env.local
+/web/tsconfig.tsbuildinfo
+/.runtime/
+__pycache__/
