@@ -111,6 +111,12 @@ def build(payload, initial):
             obj.modifiers.clear()
             bpy.data.meshes.remove(mesh)
             mesh = evaluated
+        center = sum((Vector(corner) for corner in obj.bound_box), Vector()) / 8.0
+        for vertex in mesh.vertices:
+            vertex.co -= center
+        mesh.update()
+        obj.location = center
+        bpy.context.view_layer.update()
         return {"name": obj.name, "deviation": deviation, "scene": capture()}
     except Exception:
         if obj is not None:

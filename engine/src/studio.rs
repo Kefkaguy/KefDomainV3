@@ -42,6 +42,37 @@ struct Support {
     face: String,
 }
 
+fn studio_content(reply: &Value) -> Result<Option<Value>> {
+    let choice = &reply["choices"][0];
+    let content = choice["message"]["content"]
+        .as_str()
+        .context("Model returned no usable JSON")?;
+    match serde_json::from_str(content) {
+        Ok(value) => Ok(Some(value)),
+        Err(error) if error.is_eof() || choice["finish_reason"] == "length" => Ok(None),
+        Err(error) => Err(error).context("Model response is not JSON"),
+    }
+}
+
+fn plan_stage_limit(max_steps: usize) -> usize {
+    max_steps.min(24)
+}
+
+// Allow one correction for providers that ignore JSON Schema array bounds.
+fn check_stage_count(input: &mut Value, count: usize) -> Result<bool> {
+    let limit: usize = serde_json::from_value(input["step_limit"].clone())?;
+    if (1..=limit).contains(&count) {
+        return Ok(true);
+    }
+    let reason = format!("Model returned {count} stages. Expected 1 to {limit} stages.");
+    ensure!(
+        input["prior_error"].is_null(),
+        "{reason} Replanning failed."
+    );
+    input["prior_error"] = json!(reason);
+    Ok(false)
+}
+
 impl StudioStage {
     fn display(&self) -> Stage {
         Stage {
@@ -52,32 +83,71 @@ impl StudioStage {
 }
 
 impl Support {
-    fn resolve(&self, index: &Index, uv: Option<[f64; 2]>) -> Result<Anchor> {
-        let Self { object, face } = self;
-        let uv = uv.with_context(|| format!("Choose a UV sample for {object} {face}"))?;
-        let id = index
+    fn object_id(&self, index: &Index) -> Result<usize> {
+        index
             .objects
             .iter()
-            .position(|item| item.name.eq_ignore_ascii_case(object))
-            .with_context(|| format!("No evaluated mesh named {object}"))?;
-        index
-            .relative_site(id, face, uv)
-            .with_context(|| format!("Relative {face} sample does not intersect {object}"))
+            .position(|item| item.name.eq_ignore_ascii_case(&self.object))
+            .with_context(|| format!("No evaluated mesh named {}", self.object))
     }
 
-    fn samples(&self, index: &Index) -> Value {
-        const GRID: [f64; 5] = [0.0, -0.6, 0.6, -0.9, 0.9];
+    fn resolve(
+        &self,
+        index: &Index,
+        uv: Option<[f64; 2]>,
+        field: &str,
+        missed: &mut bool,
+    ) -> Result<Anchor> {
+        let Self { object, face } = self;
+        let uv = uv.with_context(|| format!("Choose {field} for {object} {face}"))?;
+        index.relative_site(self.object_id(index)?, face, uv).with_context(|| {
+            *missed = true;
+            format!("{field}={uv:?} missed {object} {face}. Choose a measured {field} pair from that surface if available.")
+        })
+    }
+
+    fn samples(&self, index: &Index, field: &str, missed: bool) -> Result<Value> {
+        let id = self.object_id(index)?;
+        const GRID: [[f64; 2]; 9] = [
+            [0.0, 0.0],
+            [-0.8, -0.8],
+            [0.8, -0.8],
+            [-0.8, 0.8],
+            [0.8, 0.8],
+            [-0.8, 0.0],
+            [0.8, 0.0],
+            [0.0, -0.8],
+            [0.0, 0.8],
+        ];
         let samples = GRID
             .into_iter()
-            .flat_map(|u| GRID.into_iter().map(move |v| [u, v]))
             .filter_map(|uv| {
-                self.resolve(index, Some(uv)).ok().map(|anchor| {
-                json!({"uv":uv,"point":anchor.point.to_array().map(|x|(x*1e5).round()/1e5)})
+                index.relative_site(id, &self.face, uv).map(|anchor| {
+                    json!({"uv":uv,"point":anchor.point.to_array(),"normal":anchor.normal.to_array()})
+                })
             })
-            })
-            .take(10)
             .collect::<Vec<_>>();
-        json!({"object":self.object,"face":self.face,"samples":samples})
+        Ok(
+            json!({"object":self.object,"face":self.face,"field":field,"samples":samples,"retry_from_samples":missed && !samples.is_empty()}),
+        )
+    }
+}
+
+fn constrain_missed_samples(schema: &mut Value, surfaces: &Value) {
+    for surface in surfaces.as_array().into_iter().flatten() {
+        if surface["retry_from_samples"] == true {
+            let pairs = surface["samples"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|sample| &sample["uv"])
+                .collect::<Vec<_>>();
+            if let Some(field @ ("uv" | "end_uv")) = surface["field"].as_str()
+                && !pairs.is_empty()
+            {
+                schema["properties"][field] = json!({"enum":pairs});
+            }
+        }
     }
 }
 
@@ -275,9 +345,9 @@ impl Archive {
     }
 }
 
-const PLAN: &str = r#"You are the sole art director and model-making agent for a Blender scene. Output JSON only with title, visual_direction, and stages. Each stage has a unique name, task, construction, support and optional end. Decide the story, focal silhouette, distinctive material palette, supporting shapes and scale rhythm from the artist's brief. Choose each construction method for the geometry that stage actually needs. Extrude makes constant depth silhouettes, inset adds stepped borders, loft transitions between contours, sweep and curve_sweep carry profiles through space, lathe can make open-rim vessels with an inner wall, mesh accepts freeform vertices and faces. Primitives suit shapes with simple profiles. Specify dimensions in consistent Blender units and state which surfaces or details should read in the final image. Build from supports to details. Use support {"object":"exact earlier stage name or measured mesh name","face":"top"} for every attached stage. Faces are top, bottom, front, back, left, or right. Use null for independent foundations. If the part must span two objects or faces, set end using the same object/face format. Face-local u,v will be chosen by the mesh author on measured geometry. The engine owns world XYZ. Respect the user brief and step budget."#;
+const PLAN: &str = r#"You are the sole art director and model-making agent for a Blender scene. Output JSON only with title, visual_direction, and stages. Keep visual_direction to one sentence about style, lighting and color. Describe placement only in stage tasks. Each stage has a unique name, task, construction, support and optional end. Decide the story, focal silhouette, distinctive material palette, supporting shapes and scale rhythm from the artist's brief. Choose each construction method for the geometry that stage actually needs. Extrude makes constant depth silhouettes, inset adds stepped borders, loft transitions between contours, sweep and curve_sweep carry profiles through space, lathe can make open-rim vessels with an inner wall, mesh accepts freeform vertices and faces. Primitives suit shapes with simple profiles. Specify dimensions in consistent Blender units and state which surfaces or details should read in the final image. Build from foundation to details using realistic proportions in meters (e.g., chair seat ~0.45x0.45x0.04, legs ~0.04x0.04x0.43, posts ~0.04x0.04x0.45). Prefer box, cylinder, cone, or lathe for structural parts; reserve custom extrude/loft/sweep for genuinely curved or shaped parts. Z is UP: "bottom" faces downward (-Z) toward the floor, "top" faces upward (+Z) toward the ceiling. Put parts hanging BELOW a seat/table (legs, apron) ONLY on face "bottom" (-Z). Put parts standing ABOVE a seat/table (back posts, backrest slats) ONLY on face "top" (+Z). Check EVERY stage's face matches whether it goes DOWN ("bottom") or UP ("top"). Prefer "lathe" (bottom radius ~0.5, top radius ~1.0) for tapered legs instead of a needle-sharp "cone". Use support {"object":"exact earlier stage name or measured mesh name","face":"top or bottom or front or back or left or right"} for every attached stage. Use null for independent foundations. For any rail, stretcher, or slat that bridges between two parts, ALWAYS set BOTH support and end (for example top_rail: support post_back_left.top, end post_back_right.top; backrest slats: support seat_slab.top, end top_rail.bottom; legs: support seat_slab.bottom). Never stack multiple slats on one post top. Face-local u,v will be chosen by the mesh author on measured geometry. The engine owns world XYZ. Return between 1 and step_limit stages inclusive. Count all stages, including foundations. Combine related details into fewer meshes to leave room for repairs. If prior_error is present, replan within the limit and preserve all attachment dependencies."#;
 
-const PART: &str = r##"You author one original mesh for the current stage. Return JSON with part, uv, and optional end_uv. Follow the plan's construction method and design the geometry, orientation and finish. The plan has already selected the support object and face. Choose uv, a pair of numbers from -1 to 1, to locate the part on that measured face. Consider existing meshes on the same support when choosing UV. The measured_surface_samples list provides working UV examples. If a UV misses, use a measured sample on the specified face. Use a null uv only for independent stages with null support. If the plan includes an end, choose end_uv on its specified face. Otherwise omit end_uv or set it null. Use measured dimensions to check scale relative to the other meshes.
+const PART: &str = r##"You author one original mesh for the current stage. Return JSON with part, uv, and optional end_uv. Follow the planned construction method and design the geometry, orientation and finish. For each attachment use the measured_surface_samples entry matching its field (uv for support, end_uv for end). Each pair in [-1,1] projects onto that object's specified face. Compare world XYZ and normals across endpoints. Only listed pairs are verified hits. When retry_from_samples is true, copy one listed pair exactly for that field. Never assume a corner or the center hits the mesh. Use null uv for independent stages and omit or null end_uv without an end. For spans design the cross-section with width and depth. The engine derives length from both hits. Check prior_parts for consistent dimensions, intentional spacing and symmetry. Keep realistic proportions in meters.
 part fields: shape (box,cylinder,sphere,cone,lathe,custom), width, depth, height, color (#RRGGBB), optional yaw,pitch,roll in degrees about the measured attachment frame. Optional segments (3 to 128 for cylinder,cone,sphere) and rings (2 to 96 for sphere). Optional finish with roughness, metallic (0 to 1), emission (0 to 50), transmission, coat, subsurface (0 to 1), ior (1 to 4), alpha (0 to 1), and texture {scale,roughness_variation,bump,secondary_color}. Preserve dimensions and use genuine artistic geometry where it contributes.
 For lathe supply profile {"segments":20,"points":[[0,0],[0,1],[0.3,0.6],[0.7,0.9],[1,0.5],[1,0]]}; the [height,radius] polygon closes implicitly, covers height 0 to 1 and reaches radius 1. Hollow shapes return along an inside wall. Do not repeat the first point.
 For custom supply exactly one custom variant: {"kind":"extrude","outline":[[0,0],[2,0],[2,1],[1,0.5],[0,1]]}; {"kind":"loft","sections":[{"z":0,"outline":[[0,0],[1,0],[0.5,1]]},{"z":1,"outline":[[0,0],[0.8,0],[0.4,0.8]]}]}; {"kind":"sweep","path":[[0,0,0],[0,0,1],[0.3,0,1.5]],"section":[[-1,-1],[1,-1],[1,1],[-1,1]]}; or {"kind":"mesh","vertices":[[0,0,0],[1,0,0],[0,1,0],[0,0,1]],"faces":[[0,2,1],[0,1,3],[1,2,3],[2,0,3]]}. All coordinates in custom data are local design space. The engine normalizes that shape to your specified dimensions and solves its world location. Outlines must be simple and loft sections use the same number and winding. Mesh faces are zero-indexed and edges must each belong to two oppositely wound faces. Use an explicit part extent and let measured surfaces determine all world coordinates. Return exactly one JSON object."##;
@@ -296,8 +366,11 @@ impl App {
     ) -> Result<T> {
         use crate::studio_schema;
         let construction = input["stage"]["construction"].as_str().unwrap_or_default();
-        let (name, schema) = match system {
-            PLAN => ("scene_plan", studio_schema::plan()),
+        let (name, mut schema) = match system {
+            PLAN => (
+                "scene_plan",
+                studio_schema::plan(serde_json::from_value(input["step_limit"].clone())?),
+            ),
             PART => (
                 "mesh_proposal",
                 studio_schema::proposal(
@@ -311,6 +384,9 @@ impl App {
             REVIEW => ("shot_review", studio_schema::review()),
             _ => bail!("Unknown studio request"),
         };
+        if system == PART {
+            constrain_missed_samples(&mut schema, &input["measured_surface_samples"]);
+        }
         let format =
             json!({"type":"json_schema","json_schema":{"name":name,"strict":true,"schema":schema}});
         let temperature = if input["prior_error"]
@@ -361,31 +437,45 @@ impl App {
             archive.record(json!({"kind":"review_input","model":model,"independent_endpoint":self.studio_review_url.is_some(),
                 "preview_image_attached":vision}))?;
         }
-        let request = json!({"model":model,"temperature":temperature,"max_tokens":budget,"response_format":format,
+        let mut request = json!({"model":model,"temperature":temperature,"max_tokens":budget,"response_format":format,
             "messages":[{"role":"system","content":system},{"role":"user","content":content}]});
-        archive.record(json!({"kind":"model_request","request":request}))?;
-        let response = self
-            .http
-            .post(format!("{endpoint}/chat/completions"))
-            .json(&request)
-            .send()
-            .await
-            .context("Studio could not connect to the local model")?;
-        let status = response.status();
-        let raw = response.text().await?;
-        archive.record(json!({"kind":"model_response","http_status":status.as_u16(),"raw":raw}))?;
-        ensure!(
-            status.is_success(),
-            "Studio model returned HTTP {status}: {}",
-            raw.chars().take(280).collect::<String>()
-        );
-        let reply: Value = serde_json::from_str(&raw)?;
-        let content: Value = serde_json::from_str(
-            reply["choices"][0]["message"]["content"]
-                .as_str()
-                .context("Model returned no usable JSON")?,
-        )
-        .context("Model response is not JSON")?;
+        let mut retried = false;
+        let content = loop {
+            archive.record(json!({"kind":"model_request","request":request}))?;
+            let response = self
+                .http
+                .post(format!("{endpoint}/chat/completions"))
+                .json(&request)
+                .send()
+                .await
+                .context("Studio could not connect to the local model")?;
+            let status = response.status();
+            let raw = response.text().await?;
+            archive
+                .record(json!({"kind":"model_response","http_status":status.as_u16(),"raw":raw}))?;
+            ensure!(
+                status.is_success(),
+                "Studio model returned HTTP {status}: {}",
+                raw.chars().take(280).collect::<String>()
+            );
+            let reply: Value = serde_json::from_str(&raw)?;
+            match studio_content(&reply)? {
+                Some(value) => break value,
+                None if system == PLAN && !retried => {
+                    retried = true;
+                    archive.record(json!({"kind":"plan_truncated","budget":budget}))?;
+                    request["max_tokens"] = json!(budget * 2);
+                    request["temperature"] = json!(0.5);
+                    request["messages"][0]["content"] = json!(format!(
+                        "{system} Your previous plan exceeded the token budget. Regenerate compact JSON. Use short task phrases and a single sentence for visual_direction. Do not repeat dimensions or placements."
+                    ));
+                }
+                None => bail!(
+                    "Studio response was cut off at a budget of {} tokens. No partial response was applied.",
+                    request["max_tokens"]
+                ),
+            }
+        };
         if system == PART {
             let method = content["part"]["custom"]["kind"]
                 .as_str()
@@ -412,16 +502,21 @@ impl App {
             self.refresh().await?
         };
         self.phase("inference");
-        let plan: Plan = tokio::select! {
-            result=self.studio_infer(&mut archive,&model,PLAN,json!({"brief":request.prompt,"initial_objects":initial.index.objects,"step_limit":request.max_steps}),1500)=>result?,
-            _=cancel.wait_for(|stopped|*stopped)=>bail!("Run stopped"),
+        let mut input = json!({
+            "brief":request.prompt,
+            "initial_objects":initial.index.objects,
+            "step_limit":plan_stage_limit(request.max_steps)
+        });
+        let plan = loop {
+            let draft: Plan = tokio::select! {
+                result=self.studio_infer(&mut archive,&model,PLAN,input.clone(),1500)=>result?,
+                _=cancel.wait_for(|stopped|*stopped)=>bail!("Run stopped"),
+            };
+            if check_stage_count(&mut input, draft.stages.len())? {
+                break draft;
+            }
+            archive.record(json!({"kind":"plan_rejected","reason":input["prior_error"]}))?;
         };
-        ensure!(
-            !plan.stages.is_empty()
-                && plan.stages.len() <= request.max_steps
-                && plan.stages.len() <= 24,
-            "Model returned an invalid stage count"
-        );
         let mut names = std::collections::HashSet::new();
         let mut available = initial
             .index
@@ -653,6 +748,8 @@ impl App {
         let reports = &mut *build.reports;
         let tries = &mut *build.tries;
         let mut feedback = String::new();
+        let mut missed_start = false;
+        let mut missed_end = false;
         loop {
             ensure!(!*cancel.borrow(), "Run stopped");
             ensure!(
@@ -675,14 +772,20 @@ impl App {
                 "{} already exists",
                 stage.name
             );
-            let surface_samples = stage
-                .support
+            let mut surface_samples = Vec::new();
+            if let Some(start) = &stage.support {
+                surface_samples.push(start.samples(&world.index, "uv", missed_start)?);
+            }
+            if let Some(end) = &stage.end {
+                surface_samples.push(end.samples(&world.index, "end_uv", missed_end)?);
+            }
+            let prior_parts = reports
                 .iter()
-                .chain(stage.end.iter())
-                .map(|support| support.samples(&world.index))
+                .filter_map(|r| r.get("spec"))
+                .cloned()
                 .collect::<Vec<_>>();
             let input = json!({"brief":request.prompt,"visual_direction":visual_direction,"stage":stage,
-                    "objects":world.index.objects,"measured_surface_samples":surface_samples,
+                    "prior_parts":prior_parts,"objects":world.index.objects,"measured_surface_samples":surface_samples,
                     "revision":world.revision,"prior_error":feedback});
             self.phase("inference");
             self.change(|state| {
@@ -691,7 +794,7 @@ impl App {
                 }
             });
             let proposal: Result<Proposal> = tokio::select! {
-                result=self.studio_infer(archive,model,PART,input,1200)=>result,
+                result=self.studio_infer(archive,model,PART,input,2048)=>result,
                 _=cancel.wait_for(|stopped|*stopped)=>bail!("Run stopped"),
                 _=self.scene_changed(world.revision)=>{feedback="Blender changed; design from the current measurement".into();continue;}
             };
@@ -703,7 +806,7 @@ impl App {
                     "Choose one UV sample on each planned support face"
                 );
                 let start = if let Some(support) = &stage.support {
-                    support.resolve(&world.index, p.uv)?
+                    support.resolve(&world.index, p.uv, "uv", &mut missed_start)?
                 } else {
                     world
                         .index
@@ -717,15 +820,29 @@ impl App {
                 p.part.anchor = sites[0].id.clone();
                 p.part.end_anchor = None;
                 if let Some(end) = &stage.end {
-                    let end = end.resolve(&world.index, p.end_uv)?;
+                    let end = end.resolve(&world.index, p.end_uv, "end_uv", &mut missed_end)?;
                     p.part.end_anchor = Some(end.id.clone());
                     sites.push(end);
                 }
                 p.part.name = stage.name.trim().into();
-                construct(&world.index, p.part, request.precision, &sites)
+                let spec = json!({
+                    "name": p.part.name,
+                    "shape": p.part.shape,
+                    "width": p.part.width,
+                    "depth": p.part.depth,
+                    "height": p.part.height,
+                    "support": stage.support,
+                    "end": stage.end,
+                    "uv": p.uv,
+                    "end_uv": p.end_uv,
+                });
+                Ok((
+                    spec,
+                    construct(&world.index, p.part, request.precision, &sites)?,
+                ))
             });
-            let part = match prepared {
-                Ok(part) => part,
+            let (spec, part) = match prepared {
+                Ok(pair) => pair,
                 Err(error) => {
                     feedback = format!("{error:#}");
                     self.event(
@@ -762,7 +879,7 @@ impl App {
                 } => {
                     let current = self.accept(scene).await?;
                     let report = json!({"created":name,"operation":operation,"deviation":deviation,"revision":current.revision,
-                            "planned_support":stage.support,"planned_end":stage.end,
+                            "spec":spec,"planned_support":stage.support,"planned_end":stage.end,
                             "used":{"anchor":part.anchor,"end":part.end_anchor,"center":part.center,"depth":part.depth,"radius_bound":part.radius_bound,
                             "residual":part.residual,"precision":part.precision},"vertices":part.geometry.vertices.len(),"faces":part.geometry.faces.len()});
                     archive.record(json!({"kind":"verified","result":report}))?;
@@ -854,5 +971,97 @@ impl App {
             json!({"kind":"render_metrics","image":archive.path(image),"metrics":result}),
         )?;
         Ok(result)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn studio_distinguishes_cutoff_from_invalid_json() -> Result<()> {
+        let reply = |reason: &str, content: &str| json!({"choices":[{"finish_reason":reason,"message":{"content":content}}]});
+        for reason in ["length", "stop"] {
+            assert!(
+                studio_content(&reply(
+                    reason,
+                    r#"{"stages":[],"visual_direction":"unfinished"#
+                ))?
+                .is_none()
+            );
+        }
+        assert!(studio_content(&reply("stop", "{bad}")).is_err());
+        assert_eq!(studio_content(&reply("length", "{}"))?, Some(json!({})));
+        Ok(())
+    }
+
+    #[test]
+    fn studio_plan_schema_and_repair_share_the_step_limit() -> Result<()> {
+        for (steps, limit) in [(1, 1), (20, 20), (24, 24), (40, 24)] {
+            let budget = plan_stage_limit(steps);
+            let schema = crate::studio_schema::plan(budget);
+            assert_eq!(schema["properties"]["stages"]["maxItems"], limit);
+            let mut input = json!({"step_limit":budget});
+            assert!(check_stage_count(&mut input, limit)?);
+            assert!(!check_stage_count(&mut input, 0)?);
+            assert!(check_stage_count(&mut input, 1)?);
+        }
+        for count in [21, 24] {
+            let mut input = json!({"step_limit":20});
+            assert!(!check_stage_count(&mut input, count)?);
+            assert!(
+                input["prior_error"]
+                    .as_str()
+                    .unwrap()
+                    .contains(&count.to_string())
+            );
+            assert!(check_stage_count(&mut input, count).is_err());
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn retries_only_the_missed_span_endpoint_from_measured_hits() -> Result<()> {
+        let scene = serde_json::from_value(json!({
+            "name":"test","digest":"","objects":[
+                {"name":"patch","vertices":[[-1,0,0],[0,-1,0],[1,0,0],[0,1,0]],
+                 "faces":[[0,2,1],[0,3,2]]}
+            ]
+        }))?;
+        let index = Index::new(&scene)?;
+        let support = Support {
+            object: "patch".into(),
+            face: "bottom".into(),
+        };
+        let mut missed = false;
+        assert!(
+            support
+                .resolve(&index, Some([-0.8, 0.8]), "end_uv", &mut missed)
+                .is_err()
+        );
+        assert!(missed);
+        let start = support.samples(&index, "uv", false)?;
+        let end = support.samples(&index, "end_uv", missed)?;
+        let mut schema = crate::studio_schema::proposal("box", true, true).unwrap();
+        let backface = Support {
+            object: "patch".into(),
+            face: "top".into(),
+        };
+        let empty = backface.samples(&index, "end_uv", true)?;
+        assert_eq!(empty["samples"], json!([]));
+        let initial = schema.clone();
+        constrain_missed_samples(&mut schema, &json!([empty]));
+        assert_eq!(schema, initial);
+        let original = schema["properties"]["uv"].clone();
+        constrain_missed_samples(&mut schema, &json!([start, end]));
+        assert_eq!(schema["properties"]["uv"], original);
+        let pairs = schema["properties"]["end_uv"]["enum"].as_array().unwrap();
+        assert_eq!(pairs.len(), 5);
+        assert!(!pairs.contains(&json!([-0.8, 0.8])));
+        for pair in pairs {
+            let uv = serde_json::from_value(pair.clone())?;
+            support.resolve(&index, Some(uv), "end_uv", &mut missed)?;
+        }
+        Ok(())
     }
 }

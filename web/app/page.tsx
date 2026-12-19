@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ArrowDownRight, ArrowUpRight, Box, Braces, Check, ChevronDown, CircleDot, Crosshair, Focus, Grid2X2, Layers3, ListTree, Play, Radio, ScanLine, Square, Terminal, Triangle, Waypoints } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowUpRight, Box, Braces, Check, ChevronDown, CircleDot, Copy, Crosshair, Focus, Grid2X2, Layers3, ListTree, Play, Radio, ScanLine, Square, Terminal, Triangle, Waypoints } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Viewport } from "./viewport";
 import type { EventEntry, Vec, Workspace } from "./types";
@@ -38,8 +38,9 @@ export default function Workbench() {
   const [selected,setSelected] = useState("");
   const [prompt,setPrompt] = useState("");
   const [precision,setPrecision] = useState("0.0001");
-  const [maxSteps,setMaxSteps] = useState("12");
-  const [mode,setMode] = useState("construction");
+  const [maxSteps,setMaxSteps] = useState("20");
+  const [mode,setMode] = useState("studio");
+  const [copied,setCopied] = useState(false);
   const [actionError,setActionError] = useState("");
   const [pending,setPending] = useState(false);
   const [filter,setFilter] = useState("all");
@@ -192,6 +193,10 @@ export default function Workbench() {
 
         <section className="panel activity-panel">
           <div className="panel-head"><h2><Terminal size={17} /> Activity log</h2><div className="view-actions"><span className="log-status"><Activity size={14} /> {stream ? "Streaming" : "Disconnected"}</span>
+            <button type="button" disabled={!events.length} onClick={()=>{
+              const text = events.map(entry=>`${clock.format(entry.time)}  [${entry.kind}] ${entry.message}${entry.data ? `\n${JSON.stringify(entry.data,null,2)}` : ""}`).join("\n\n");
+              void navigator.clipboard.writeText(text).then(()=>{ setCopied(true); window.setTimeout(()=>setCopied(false),1800); });
+            }}>{copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied" : "Copy log"}</button>
             <select aria-label="Filter activity" value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All events</option><option value="solver">Construction</option></select>
           </div></div>
           <div className="event-list">{events.length ? events.map(entry=><Entry entry={entry} key={entry.sequence} />) : <p className="no-events"><ListTree size={17} /> {filter === "all" ? "The engine has not reported any activity yet." : "No construction events yet."}</p>}</div>

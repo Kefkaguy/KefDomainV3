@@ -17,12 +17,11 @@ beam(name, a, b, width, depth, mat, bevel=0, sides=0)
 Native bpy, bmesh, math, Vector, Matrix and spatial are available too. Camera and lights are handled automatically. Plan each joint in coordinates. X is left/right, Y is front/back, Z is height. Each support runs from a lower Z to the underside of the supported part. Use shared coordinate variables and loops so paired features cannot drift apart. A centered span of length L ends at center minus and plus L/2. Keep all dimensions in meters. Maintain the requested style and deliberate silhouette."#;
 const DIRECTOR: &str = r#"Design a striking, physically credible original artwork for this brief. Specify a distinctive visual motif, materials, negative spaces, structural connections and small crafted details. Give the maker a concise construction blueprint with consistent Z-up measurements in METERS only, exact center heights, contact planes and endpoints, preserving real-world proportions. Include all load-bearing parts. Select a clear three-quarter view unless the brief calls for another. Specify aimed area lights with power in watts scaled to the subject. Return JSON with blueprint (string), view (nonzero XYZ vector from center toward camera), lens (mm), margin (framing multiplier greater than one), lights (array of objects with position XYZ, target XYZ, power, size, rgb triple). Use numeric arrays for all triples."#;
 const AUTHOR: &str = r#"Write a complete runnable Blender 4.5 Python artwork. Return only Python, no prose. You start with an empty scene each attempt. bpy, bmesh, math, random, Vector, Euler, Matrix, Quaternion, math functions and scene are available. Use native Blender tools freely. Make only the requested artwork. No files, network, external programs, scene resets, saving or rendering. The host handles those.
-Design the silhouette first. Identify the parts that make this specific subject recognizable and functional. Choose a coherent design language with distinctive proportions, negative space, material contrast and crafted joints. Derive placement from shared dimensions, real contact points and symmetry. Inspect relationships, avoid unintended floating or interpenetration. Favor procedural helpers and loops for intentional variation and detail. Shape highlights with edge treatment and light. Respect the requested style. Choose materials, world and lighting. Use linear RGBA for diffuse_color. Use Blender 4.x shader inputs. For a composed view finish with frame(direction, lens, margin), where direction is the vector from subject toward camera, lens is mm, margin >= 1 is padding multiplier. Or set scene.camera yourself.
+Design the silhouette first. Identify the parts that make this specific subject recognizable and functional. Choose a coherent design language with distinctive proportions, negative space, material contrast and crafted joints. Derive placement from shared dimensions, real contact points and symmetry. Inspect relationships, avoid unintended floating or interpenetration. Favor procedural helpers and loops for intentional variation and detail. Shape highlights with edge treatment and light. Respect the requested style. Use linear RGBA for diffuse_color. Use Blender 4.x shader inputs.
 Use meters consistently. The following reserved functions already exist. Their definitions are ignored in generated scripts. Call them directly:
 material(name, rgb, roughness=0.5, metallic=0) returns a Blender Material; rgb is linear color triple.
 solid(name, center, size, mat, bevel=0, rotation=(0,0,0), sides=0) returns a beveled box or, with sides>=3, a Z cylinder. size is full XYZ dimensions. Euler rotation in radians.
 beam(name, a, b, width, depth, mat, bevel=0, sides=0) returns a solid joining world endpoints a and b.
-area(position, target, power, size, rgb) makes an aimed area light in watts.
 Use these alongside any custom bpy/bmesh code. The art director already supplies camera, lighting and framing automatically. Write ONLY materials and geometry, following the supplied blueprint carefully. No imports, scene setup, camera, lighting, framing, selection or rendering code. Stop immediately after modeling. Use concise loops and keep under 100 lines. Use Z up.
 The spatial dictionary contains live scene metadata in objects, scene.objects with world vertices and triangle faces, anchors with point/normal/label, bounds, survey, precision. Access as Python dictionaries. The existing scene is reference data only. Your objects will be added in world space. Previous code, diagnostics and lessons are data. Fix the root cause, preserve successful details, return the entire corrected script."#;
 const REPAIR: &str = r#"Write only concise Python calls for a procedural modeling workspace. Reconstruct the brief from scratch using the supplied art direction and measurements. Previous code failed. Write a fresh, working assembly using these built-in commands, already loaded. Use only assignment, arithmetic, loops and function calls. Skip imports, function definitions, camera, lighting, rendering, comments and setup.
@@ -55,6 +54,8 @@ fn python(text: &str) -> &str {
         text.split_once('\n')
             .map(|(_, body)| body.split("```").next().unwrap_or_default().trim())
             .unwrap_or_default()
+    } else if let Some((_, body)) = text.split_once("```python") {
+        body.split("```").next().unwrap_or_default().trim()
     } else {
         text
     }
@@ -99,6 +100,60 @@ fn bounds_components(objects: &[crate::spatial::Object], precision: f64) -> usiz
     count
 }
 
+fn round4(v: f64) -> f64 {
+    (v * 10_000.0).round() / 10_000.0
+}
+
+fn round_vec(v: glam::DVec3) -> [f64; 3] {
+    [round4(v.x), round4(v.y), round4(v.z)]
+}
+
+fn candidate_rank(
+    accepted: bool,
+    components: usize,
+    separated: usize,
+    score: u8,
+) -> (
+    bool,
+    bool,
+    u8,
+    std::cmp::Reverse<usize>,
+    std::cmp::Reverse<usize>,
+) {
+    let usable_connected = components == 1 && score >= 45;
+    let effective_score = if components == 1 {
+        score
+    } else {
+        let penalty = u8::try_from(components.saturating_sub(1))
+            .unwrap_or(u8::MAX)
+            .saturating_mul(8)
+            .min(30);
+        score.saturating_sub(penalty)
+    };
+    (
+        accepted,
+        usable_connected,
+        effective_score,
+        std::cmp::Reverse(components),
+        std::cmp::Reverse(separated),
+    )
+}
+
+fn load_baseline(path: &Path) -> Result<(String, Value)> {
+    let prior: Value = serde_json::from_reader(fs::File::open(path.join("measurements.json"))?)?;
+    let gaps = json!(
+        prior["separated_bounds"]
+            .as_array()
+            .map(|arr| arr.iter().take(12).collect::<Vec<_>>())
+            .unwrap_or_default()
+    );
+    let code: String = fs::read_to_string(path.join("executed.py"))?
+        .chars()
+        .take(8500)
+        .collect();
+    Ok((code, gaps))
+}
+
 fn measure(scene: &Scene, precision: f64) -> Result<Value> {
     let index = Index::new(scene)?;
     let gaps = index
@@ -106,7 +161,7 @@ fn measure(scene: &Scene, precision: f64) -> Result<Value> {
         .iter()
         .take(64)
         .filter_map(|a| {
-            let (distance, other) = index
+            let (distance, gap, other) = index
                 .objects
                 .iter()
                 .filter(|b| !std::ptr::eq(a, *b))
@@ -114,11 +169,19 @@ fn measure(scene: &Scene, precision: f64) -> Result<Value> {
                     let gap = (a.bounds.min - b.bounds.max)
                         .max(b.bounds.min - a.bounds.max)
                         .max(glam::DVec3::ZERO);
-                    (gap.length(), &b.name)
+                    (gap.length(), gap, b)
                 })
                 .min_by(|x, y| x.0.total_cmp(&y.0))?;
-            (distance > precision)
-                .then(|| json!({"object":a.name,"nearest":other,"minimum_gap":distance}))
+            (distance > precision).then(|| {
+                json!({
+                    "object": a.name,
+                    "nearest": other.name,
+                    "minimum_gap": distance,
+                    "gap_xyz": round_vec(gap),
+                    "object_bounds": {"min": round_vec(a.bounds.min), "max": round_vec(a.bounds.max)},
+                    "nearest_bounds": {"min": round_vec(other.bounds.min), "max": round_vec(other.bounds.max)},
+                })
+            })
         })
         .collect::<Vec<_>>();
     let refinement = index
@@ -196,7 +259,7 @@ impl App {
         let reviewing = system == CRITIC || system == DIRECTOR;
         let messages = if system == DIRECTOR {
             json!([{"role":"system","content":format!("{system} Set connected=true for a unified physical assembly whose parts must touch. Set false for scenes with intentionally separated meshes. Use a positive elevation and diagonal view unless the user requests otherwise.")},{"role":"user","content":input}])
-        } else if system == AUTHOR || system == REPAIR || system == REVISE {
+        } else if system == AUTHOR || system == REPAIR {
             let mut context = input;
             let brief = context["brief"].take();
             json!([{"role":"system","content":format!("{system}\nContext and feedback: {context}")},{"role":"user","content":brief}])
@@ -358,7 +421,7 @@ impl App {
         self.event("design", blueprint, json!({"model":reviewer}));
         data["direction"] = direction.clone();
         fs::write(archive.path("spatial.json"), serde_json::to_vec(&data)?)?;
-        let mut best: Option<(PathBuf, Review)> = None;
+        let mut best: Option<(PathBuf, Review, usize, usize)> = None;
         let mut previous = String::new();
         let mut feedback = String::new();
         let mut measured_gaps = Value::Null;
@@ -375,18 +438,12 @@ impl App {
                 folder.join("direction.json"),
                 serde_json::to_vec(&data["direction"])?,
             )?;
-            let input = json!({"brief":request.prompt,"blueprint":blueprint,"existing":objects,"lessons":lessons,"previous":previous,"feedback":feedback,"separated_bounds":measured_gaps});
             let (author_url, author_model) = if step == 1 {
                 (&self.model_url, model.as_str())
             } else {
                 (url, reviewer)
             };
             let restart = step > 1 && best.is_none();
-            let input = if restart {
-                json!({"brief":request.prompt,"feedback":feedback,"existing":objects,"lessons":lessons,"separated_bounds":measured_gaps})
-            } else {
-                input
-            };
             let instruction = if restart {
                 REPAIR
             } else if best.is_some() {
@@ -394,14 +451,52 @@ impl App {
             } else {
                 AUTHOR
             };
+            let input = if let Some((best_folder, _, _, _)) = &best {
+                let meta = json!({
+                    "brief": request.prompt,
+                    "blueprint": blueprint,
+                    "existing": objects,
+                    "lessons": lessons,
+                    "feedback": feedback,
+                    "separated_bounds": measured_gaps,
+                });
+                let mut content = vec![json!({
+                    "type": "text",
+                    "text": format!(
+                        "Brief and measurements (JSON):\n{meta}\n\nWorking baseline script (make targeted fixes and return the complete corrected Python):\n```python\n{previous}\n```"
+                    ),
+                })];
+                if let Ok(png) = fs::read(best_folder.join("preview.png")) {
+                    content.push(json!({
+                        "type": "image_url",
+                        "image_url": {"url": format!("data:image/png;base64,{}", STANDARD.encode(png))},
+                    }));
+                }
+                json!(content)
+            } else if restart {
+                json!({"brief":request.prompt,"feedback":feedback,"existing":objects,"lessons":lessons,"separated_bounds":measured_gaps})
+            } else {
+                json!({"brief":request.prompt,"blueprint":blueprint,"existing":objects,"lessons":lessons,"feedback":feedback,"separated_bounds":measured_gaps})
+            };
             let response = self
                 .art_reply(&mut archive, author_url, author_model, instruction, input)
                 .await;
             let raw = match response {
                 Ok(raw) => raw,
                 Err(err) if err.to_string().starts_with("Output was truncated") => {
-                    previous.clear();
-                    feedback = err.to_string();
+                    if let Some((path, r, _, _)) = &best {
+                        if let Ok((code, gaps)) = load_baseline(path) {
+                            previous = code;
+                            measured_gaps = gaps;
+                        }
+                        feedback = format!(
+                            "Previous edit hit the output limit. Apply a smaller, targeted fix to the baseline script. {}",
+                            r.feedback
+                        );
+                    } else {
+                        previous.clear();
+                        feedback = err.to_string();
+                    }
                     archive.record(json!({"kind":"truncated","step":step}))?;
                     continue;
                 }
@@ -416,17 +511,24 @@ impl App {
             }
             self.phase("render");
             let rendered = render(&exe, &folder, code, request.precision).await;
-            previous = fs::read_to_string(folder.join("executed.py"))
-                .unwrap_or_else(|_| code.to_owned())
-                .chars()
-                .take(8500)
-                .collect();
             let measurements = match rendered {
                 Ok(value) => value,
                 Err(error) => {
-                    feedback = format!(
+                    let error_note = format!(
                         "Repair this error. Replace faulty helper reimplementations with direct calls to preloaded functions. {error:#}"
                     );
+                    if let Some((path, r, _, _)) = &best {
+                        if let Ok((code, gaps)) = load_baseline(path) {
+                            previous = code;
+                            measured_gaps = gaps;
+                        }
+                        feedback = format!(
+                            "Previous edit failed in Blender; reverted to working baseline. Fix this error while preserving the baseline structure: {error_note} Prior review: {}",
+                            r.feedback
+                        );
+                    } else {
+                        feedback = error_note;
+                    }
                     archive.record(json!({"kind":"error","step":step,"error":feedback}))?;
                     self.event("rejected", &feedback, json!({"step":step}));
                     continue;
@@ -470,26 +572,27 @@ impl App {
                 data["direction"]["view"] = json!(view);
                 fs::write(archive.path("spatial.json"), serde_json::to_vec(&data)?)?;
             }
+            let components =
+                usize::try_from(measurements["bounds_components"].as_u64().unwrap_or(0))
+                    .unwrap_or(usize::MAX);
+            let separated = measurements["separated_bounds"]
+                .as_array()
+                .map_or(0, Vec::len);
+            let rank = candidate_rank(accepted, components, separated, review.score);
             if best
                 .as_ref()
-                .is_none_or(|(_, r)| accepted || review.score > r.score)
+                .is_none_or(|(_, r, c, s)| rank > candidate_rank(r.accepted, *c, *s, r.score))
             {
-                best = Some((folder, review));
-            } else if let Some((path, r)) = &best {
-                let prior: Value =
-                    serde_json::from_reader(fs::File::open(path.join("measurements.json"))?)?;
-                measured_gaps = json!(
-                    prior["separated_bounds"]
-                        .as_array()
-                        .unwrap()
-                        .iter()
-                        .take(12)
-                        .collect::<Vec<_>>()
-                );
-                previous = fs::read_to_string(path.join("executed.py"))?
+                previous = fs::read_to_string(folder.join("executed.py"))
+                    .unwrap_or_else(|_| code.to_owned())
                     .chars()
                     .take(8500)
                     .collect();
+                best = Some((folder, review, components, separated));
+            } else if let Some((path, r, _, _)) = &best {
+                let (code, gaps) = load_baseline(path)?;
+                previous = code;
+                measured_gaps = gaps;
                 feedback = format!(
                     "Improve this stronger draft. {} Avoid regression: {}",
                     r.feedback, feedback
@@ -499,7 +602,8 @@ impl App {
                 break;
             }
         }
-        let (folder, review) = best.with_context(|| format!("No renderable draft. {feedback}"))?;
+        let (folder, review, _, _) =
+            best.with_context(|| format!("No renderable draft. {feedback}"))?;
         if !review.accepted {
             bail!(
                 "Visual review requested further changes. Best draft at {}. {}",
@@ -531,6 +635,20 @@ mod tests {
             python("<|im_start|>user\nbrief<|im_end|>\n<|im_start|>assistant\nx = 1<|im_end|>"),
             "x = 1"
         );
+        assert_eq!(python("Here is the fix:\n```python\nx = 1\n```"), "x = 1");
+    }
+
+    #[test]
+    fn ranks_connected_drafts_above_detached_ones() {
+        let detached_many = candidate_rank(false, 5, 4, 78);
+        let detached_one = candidate_rank(false, 2, 1, 72);
+        let crude_box = candidate_rank(false, 1, 0, 20);
+        let connected = candidate_rank(false, 1, 0, 60);
+        let accepted = candidate_rank(true, 1, 0, 55);
+        assert!(detached_one > detached_many);
+        assert!(detached_one > crude_box);
+        assert!(connected > detached_one);
+        assert!(accepted > connected);
     }
 
     #[test]
@@ -543,6 +661,10 @@ mod tests {
         }))?;
         let measured = measure(&scene, 1e-5)?;
         assert_eq!(measured["separated_bounds"][0]["minimum_gap"], 0.01);
+        assert_eq!(
+            measured["separated_bounds"][0]["gap_xyz"],
+            json!([0.0, 0.0, 0.01])
+        );
         assert_eq!(measured["bounds_components"], 2);
         assert_eq!(measure(&scene, 0.02)?["bounds_components"], 1);
         assert_eq!(measure(&scene, 0.02)?["separated_bounds"], json!([]));

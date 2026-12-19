@@ -117,7 +117,7 @@ impl Triangle {
         [(a, b), (b, c), (c, a)]
             .iter()
             .all(|&(u, v)| {
-                (v - u).cross(point - u).dot(self.normal) >= -1e-12 * (v - u).length_squared()
+                (v - u).cross(point - u).dot(self.normal) >= -1e-7 * (v - u).length_squared()
             })
             .then_some(distance)
     }
@@ -217,7 +217,8 @@ impl Node {
         best: &mut Option<Hit>,
     ) {
         for i in [(axis + 1) % 3, (axis + 2) % 3] {
-            if origin[i] < self.bounds.min[i] || origin[i] > self.bounds.max[i] {
+            let eps = 1e-7 * self.bounds.half().max_element().max(1.0);
+            if origin[i] < self.bounds.min[i] - eps || origin[i] > self.bounds.max[i] + eps {
                 return;
             }
         }
