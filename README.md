@@ -51,6 +51,16 @@ Studio archives raw model requests and responses, Blender MCP operations, genera
 
 Set `KEF_STUDIO_REVIEW_URL` to a separate local model endpoint for independent review. Studio attaches the preview when the reviewing server advertises image input. The reviewer can revise the shot, adjust materials on meshes created by the current run, and request one additional detail using measured geometry. If the revised preview is still underexposed, Studio requests a lighting correction and renders it to check for an improvement. Studio records these decisions before saving the final PNG and Blender file. Repetition creates verified copies in a mesh. Shared Blender datablock instancing is outside this operation.
 
+## Native Blender artwork
+
+Use `-NativeArt` with the PowerShell launcher to enable **Native Blender**. Pass `-ReviewModelFile` for a separate local vision GGUF, or set `KEF_STUDIO_REVIEW_URL` to an existing vision server ending in `/v1`. By default the primary model serves both roles. The launcher looks for a matching mmproj GGUF next to the vision model. Pass `-VisionProjector` to specify its path. Restart an already running engine to pick up these settings.
+
+This mode executes generated Python with your OS account permissions in a fresh background Blender process. The process has access to local files and network resources. Use a trusted model and brief. The process boundary protects the interactive scene from ordinary script failures and provides no OS sandbox.
+
+For an empty-scene run without the web server or Blender MCP, set `KEF_BLENDER_EXE` to Blender's absolute executable path and run `cargo run --locked -- --art "your brief"`. The vision model supplies art direction, camera and lights. The primary model writes native geometry and materials. The vision endpoint handles repair attempts using the previous script, runtime diagnostics, measured gaps and image feedback. If it accepts a draft, the workbench appends its collection to the measured scene. The saved Blender file contains the complete generated scene including its own world and active camera.
+
+The run archive holds `spatial.json` with the original measured world geometry, anchors, normals and refinement data. Each attempt stores its script, logs and any generated geometry, measurements, preview and Blender file. Native mode checks evaluated geometry and reports bounding-box separations. Use Construction or Scene studio for solver-enforced attachment constraints. Accepted reviews contribute short reusable observations to `art-lessons.json` in the Studio output root. Deleting that file clears this memory. Model weights stay fixed.
+
 ## Verification
 
 ```powershell

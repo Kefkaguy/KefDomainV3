@@ -39,7 +39,7 @@ export default function Workbench() {
   const [prompt,setPrompt] = useState("");
   const [precision,setPrecision] = useState("0.0001");
   const [maxSteps,setMaxSteps] = useState("12");
-  const [studio,setStudio] = useState(false);
+  const [mode,setMode] = useState("construction");
   const [actionError,setActionError] = useState("");
   const [pending,setPending] = useState(false);
   const [filter,setFilter] = useState("all");
@@ -66,7 +66,7 @@ export default function Workbench() {
     try {
       const response = await fetch(`/engine/${action}`,{
         method:"POST",headers:{"Content-Type":"application/json","x-kefdomain-request":"web"},
-        body: action === "run" ? JSON.stringify({prompt,precision:Number(precision),max_steps:Number(maxSteps),studio}) : undefined,
+        body: action === "run" ? JSON.stringify({prompt,precision:Number(precision),max_steps:Number(maxSteps),studio:mode==="studio",native:mode==="native"}) : undefined,
       });
       if (!response.ok) {
         const detail = await response.json().catch(()=>null);
@@ -165,11 +165,12 @@ export default function Workbench() {
               <label>Precision<select value={precision} onChange={e=>setPrecision(e.target.value)}>
                 <option value="0.001">0.001</option><option value="0.0001">0.0001</option><option value="0.00001">0.00001</option><option value="0.000001">0.000001</option>
               </select></label>
-              <label>Mode<select value={studio ? "studio" : "construction"} onChange={e=>setStudio(e.target.value==="studio")}><option value="construction">Construction</option><option value="studio">Scene studio</option></select></label>
+              <label>Mode<select value={mode} onChange={e=>setMode(e.target.value)}><option value="construction">Construction</option><option value="studio">Scene studio</option><option value="native">Native Blender</option></select></label>
               <label>Max steps<input type="number" min={1} max={40} value={maxSteps} onChange={e=>setMaxSteps(e.target.value)} required /></label>
               {running ? <button type="button" className="run-button stop-button" disabled={pending} onClick={()=>void send("stop")}><Square size={14} /> Stop run</button>
                 : <button className="run-button" type="submit" disabled={pending || !prompt.trim() || !connection || !model}><Play size={15} fill="currentColor" /> Run build</button>}
             </div>
+            {mode==="native" && <p className="job-line">Runs local AI-generated Python with your account permissions. Use trusted briefs. Requires -NativeArt.</p>}
             {actionError && <p role="alert" className="form-error">{actionError}</p>}
             {job && <p role="status" className={`job-line ${job.status}`}><CircleDot size={14} />{running ? `${phases[job.phase] ?? job.phase} · Step ${job.steps} · ${job.changes} verified edits` : job.result}</p>}
             {job?.stages?.length ? <ol className="stages" aria-label="Construction stages">{job.stages.map((stage,i)=>

@@ -359,7 +359,61 @@ def restyle(payload, initial):
         raise
 
 
+def verify_append(before, after, expected, precision):
+    remaining = {obj["name"]: obj for obj in after["objects"]}
+    for obj in before["objects"]:
+        if remaining.pop(obj["name"], None) != obj:
+            raise ValueError("Appending the collection changed existing geometry")
+    if len(remaining) != len(expected):
+        raise ValueError("Imported mesh count differs from the reviewed scene")
+    # Blender renames objects on collisions. Compare evaluated topology and positions.
+    max_error = 0.0
+    for source in expected:
+        for name, candidate in remaining.items():
+            if (candidate["faces"] != source["faces"]
+                    or len(candidate["vertices"]) != len(source["vertices"])):
+                continue
+            error = max(math.dist(a, b) for a, b in zip(source["vertices"], candidate["vertices"]))
+            if error <= precision:
+                max_error = max(max_error, error)
+                del remaining[name]
+                break
+        else:
+            raise ValueError(f"Imported geometry differs from reviewed object {source['name']}")
+    return max_error
+
+
 def export_scene(payload):
+    if payload["kind"] == "append_art":
+        before = capture()
+        if before["digest"] != payload["expected"]:
+            return {"stale": True}
+        with open(payload["geometry"], encoding="utf8") as source:
+            expected = json.load(source)["objects"]
+        scene = bpy.context.scene
+        with bpy.data.libraries.load(payload["blend"], link=False) as (source, loaded):
+            loaded.scenes = list(source.scenes)
+        if len(loaded.scenes) != 1:
+            for imported in loaded.scenes:
+                bpy.data.scenes.remove(imported)
+            raise ValueError("Expected one generated scene")
+        imported = loaded.scenes[0]
+        group = bpy.data.collections.new(payload["operation"])
+        try:
+            for obj in imported.collection.objects:
+                group.objects.link(obj)
+            for child in imported.collection.children:
+                group.children.link(child)
+            scene.collection.children.link(group)
+            bpy.context.view_layer.update()
+            after = capture()
+            error = verify_append(before, after, expected, payload["precision"])
+            return {"scene": after, "deviation": error}
+        except Exception:
+            bpy.data.collections.remove(group)
+            raise
+        finally:
+            bpy.data.scenes.remove(imported)
     if payload["kind"] == "shot":
         if capture()["digest"] != payload["expected"]:
             return {"stale": True}

@@ -6,11 +6,15 @@ param(
     [ValidateRange(0, 999)] [int]$GpuLayers = 99,
     [ValidateRange(1, 65535)] [int]$WebPort = 3000,
     [switch]$StartBlender,
+    [switch]$NativeArt,
+    [string]$ReviewModelFile,
+    [string]$VisionProjector,
     [string]$BlenderExe = 'C:/Program Files/Blender Foundation/Blender 4.5/blender.exe',
     [string]$BlendFile
 )
 
 $ErrorActionPreference = 'Stop'
+if ($NativeArt) { $env:KEF_BLENDER_EXE = (Resolve-Path -LiteralPath $BlenderExe).Path }
 $project = Split-Path $PSScriptRoot -Parent
 $web = Join-Path $project 'web'
 $runtime = Join-Path $project '.runtime'
@@ -63,6 +67,29 @@ if ($StartBlender -and -not (Test-LocalPort $env:KEF_BLENDER_PORT)) {
     Wait-LocalPort $env:KEF_BLENDER_PORT $blenderProcess 'blender'
 }
 
+function Get-VisionProjectorPath([string]$Model) {
+    if ($VisionProjector) { return (Resolve-Path -LiteralPath $VisionProjector).Path }
+    $matchesFound = @(Get-ChildItem -LiteralPath (Split-Path $Model) -Filter 'mmproj*.gguf' -File)
+    if ($matchesFound.Count -ne 1) { throw 'Pass -VisionProjector with the matching mmproj GGUF.' }
+    return $matchesFound[0].FullName
+}
+
+if ($NativeArt -and $ReviewModelFile) {
+    if (-not $env:KEF_STUDIO_REVIEW_URL) { $env:KEF_STUDIO_REVIEW_URL = 'http://127.0.0.1:8083/v1' }
+    $reviewAddress = [uri]$env:KEF_STUDIO_REVIEW_URL
+    if ($reviewAddress.Host -ne '127.0.0.1' -or $reviewAddress.AbsolutePath.TrimEnd('/') -ne '/v1') {
+        throw 'A managed reviewer requires a local 127.0.0.1 /v1 address.'
+    }
+    if ($reviewAddress.Port -eq ([uri]$env:KEF_MODEL_URL).Port) { throw 'Choose distinct author and reviewer ports.' }
+    if (-not (Test-LocalPort $reviewAddress.Port)) {
+        $reviewPath = (Resolve-Path -LiteralPath $ReviewModelFile).Path
+        $projector = Get-VisionProjectorPath $reviewPath
+        $reviewArgs = "-m `"$reviewPath`" --mmproj `"$projector`" --host 127.0.0.1 --port $($reviewAddress.Port) -c 16384 -ngl $GpuLayers -np 1 --reasoning-budget 0"
+        $reviewProcess = Start-LocalProcess 'review' (Get-Command llama-server.exe).Source $reviewArgs $project
+        Wait-LocalPort $reviewAddress.Port $reviewProcess 'review'
+    }
+}
+
 $modelAddress = [uri]$env:KEF_MODEL_URL
 if (-not (Test-LocalPort $modelAddress.Port)) {
     if ($modelAddress.Host -ne '127.0.0.1' -or $modelAddress.AbsolutePath.TrimEnd('/') -ne '/v1') {
@@ -77,6 +104,10 @@ if (-not (Test-LocalPort $modelAddress.Port)) {
     $llama = (Get-Command llama-server.exe).Source
     $alias = [IO.Path]::GetFileNameWithoutExtension($gguf)
     $modelArgs = "-m `"$gguf`" --alias `"$alias`" --host 127.0.0.1 --port $($modelAddress.Port) -c 8192 -ngl $GpuLayers -np 1 --reasoning-budget 0"
+    if ($NativeArt -and -not $env:KEF_STUDIO_REVIEW_URL) {
+        $projector = Get-VisionProjectorPath $gguf
+        $modelArgs += " --mmproj `"$projector`""
+    }
     $modelProcess = Start-LocalProcess 'model' $llama $modelArgs $project
     Wait-LocalPort $modelAddress.Port $modelProcess 'model'
 }
