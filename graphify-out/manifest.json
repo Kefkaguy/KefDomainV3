@@ -1,7 +1,7 @@
 {
   ".codex/hooks.json": {
-    "mtime": 1797705324.5077944,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.2346644,
+    "seen": 1797707752.9693046,
     "ast_hash": "793806300cca2f83ec7c9e7d3e8ead5c",
     "semantic_hash": ""
   },
@@ -13,16 +13,16 @@
     "ast_empty": true
   },
   "blender/artist.py": {
-    "mtime": 1797643248.730757,
-    "seen": 1797705203.055751,
-    "ast_hash": "33181cfbe7174996483b5e64010d4804",
-    "semantic_hash": "33181cfbe7174996483b5e64010d4804"
+    "mtime": 1797707748.5140514,
+    "seen": 1797707752.9693046,
+    "ast_hash": "b22abf41f9de4d91b5e15e3906cf6498",
+    "semantic_hash": ""
   },
   "blender/scene.py": {
-    "mtime": 1797646881.839396,
-    "seen": 1797705203.055751,
-    "ast_hash": "9cc7dbeaa496f3ceadd2bb5d576fa0b0",
-    "semantic_hash": "9cc7dbeaa496f3ceadd2bb5d576fa0b0"
+    "mtime": 1797707748.5140514,
+    "seen": 1797707752.9693046,
+    "ast_hash": "ecaa0fa9d73b461cd5ebf06d1eb4556f",
+    "semantic_hash": ""
   },
   "blender/start_mcp.py": {
     "mtime": 1797491829.6247022,
@@ -31,70 +31,70 @@
     "semantic_hash": "10e59ba18b5267c18128cae8d4e5d671"
   },
   "engine/Cargo.toml": {
-    "mtime": 1797494846.3044186,
-    "seen": 1797705203.056752,
-    "ast_hash": "bbc77d3676e682ef33ef584bb82bc4ee",
-    "semantic_hash": "bbc77d3676e682ef33ef584bb82bc4ee"
+    "mtime": 1797707744.8743503,
+    "seen": 1797707752.9693046,
+    "ast_hash": "4bcb020982d105b6fc127481f54f9d07",
+    "semantic_hash": ""
   },
   "engine/src/artist.rs": {
-    "mtime": 1797643255.2867877,
-    "seen": 1797705203.056752,
-    "ast_hash": "39a04f4ca4b56c7656bb054ae96c8977",
-    "semantic_hash": "39a04f4ca4b56c7656bb054ae96c8977"
+    "mtime": 1797707748.5150516,
+    "seen": 1797707752.9693046,
+    "ast_hash": "4233bba75021a0cbe3dc8c01eb2a06c3",
+    "semantic_hash": ""
   },
   "engine/src/blender.rs": {
-    "mtime": 1797494485.1046154,
-    "seen": 1797705203.056752,
-    "ast_hash": "0c12da0beb7d88a5b79687b421fef90a",
-    "semantic_hash": "0c12da0beb7d88a5b79687b421fef90a"
+    "mtime": 1797707744.876359,
+    "seen": 1797707752.9693046,
+    "ast_hash": "6213c3240fee73d01e37710ed2900c8b",
+    "semantic_hash": ""
   },
   "engine/src/geometry.rs": {
-    "mtime": 1797494707.234923,
-    "seen": 1797705203.056752,
-    "ast_hash": "cdaed0640bf57861d523138514b0c485",
-    "semantic_hash": "cdaed0640bf57861d523138514b0c485"
+    "mtime": 1797707744.876359,
+    "seen": 1797707752.9693046,
+    "ast_hash": "bdfd217baf7d233d4783db27e75c1dbb",
+    "semantic_hash": ""
   },
   "engine/src/intent.rs": {
-    "mtime": 1797494530.1972294,
-    "seen": 1797705203.056752,
-    "ast_hash": "040580252e1d589bc1600c513c45ddc8",
-    "semantic_hash": "040580252e1d589bc1600c513c45ddc8"
+    "mtime": 1797707744.8773508,
+    "seen": 1797707752.9693046,
+    "ast_hash": "e4e89846c42a41a7573d97860bcc613b",
+    "semantic_hash": ""
   },
   "engine/src/main.rs": {
-    "mtime": 1797572248.7715206,
-    "seen": 1797705203.056752,
-    "ast_hash": "0b7b98f234cb73aed5146da7c3e76416",
-    "semantic_hash": "0b7b98f234cb73aed5146da7c3e76416"
+    "mtime": 1797707744.8784277,
+    "seen": 1797707752.9693046,
+    "ast_hash": "8c2fd4bbd1467ca71437f9cacf02456d",
+    "semantic_hash": ""
   },
   "engine/src/placement.rs": {
-    "mtime": 1797645765.5417337,
-    "seen": 1797705203.056752,
-    "ast_hash": "d1bdf3aebb00e78dd1d10be34325e264",
-    "semantic_hash": "d1bdf3aebb00e78dd1d10be34325e264"
+    "mtime": 1797707748.5160522,
+    "seen": 1797707752.9693046,
+    "ast_hash": "845429dc2dd70883d3e6842f5fb5b2f6",
+    "semantic_hash": ""
   },
   "engine/src/spatial.rs": {
-    "mtime": 1797646951.3882904,
-    "seen": 1797705203.056752,
-    "ast_hash": "ef87434ddce394c01b9280e7465403e2",
-    "semantic_hash": "ef87434ddce394c01b9280e7465403e2"
+    "mtime": 1797707748.5170527,
+    "seen": 1797707752.9693046,
+    "ast_hash": "ae960193b907b83dfbd8d40c5b36b086",
+    "semantic_hash": ""
   },
   "engine/src/studio.rs": {
-    "mtime": 1797706998.3113253,
-    "seen": 1797707002.1805377,
-    "ast_hash": "58651053f6c00cfc8d513daa70c54e8a",
+    "mtime": 1797707748.5170527,
+    "seen": 1797707752.9693046,
+    "ast_hash": "c1cd075aea5c279f026c1c29a113ba27",
     "semantic_hash": ""
   },
   "engine/src/studio_schema.rs": {
-    "mtime": 1797706988.94375,
-    "seen": 1797707002.1805377,
-    "ast_hash": "338053f504396e3405bdc727c1c0c9ea",
+    "mtime": 1797707748.5170527,
+    "seen": 1797707752.9693046,
+    "ast_hash": "ea6a7245dd3f55b97e975fd8bf631804",
     "semantic_hash": ""
   },
   "scripts/Start-KefDomain.ps1": {
-    "mtime": 1797641019.0462985,
-    "seen": 1797705203.0577507,
-    "ast_hash": "d4bc18dac0ac2e0d14aa4bbc5845a11d",
-    "semantic_hash": "d4bc18dac0ac2e0d14aa4bbc5845a11d"
+    "mtime": 1797707744.882433,
+    "seen": 1797707752.9693046,
+    "ast_hash": "3a2b9cd6685618efb35fdb5478a1b05d",
+    "semantic_hash": ""
   },
   "web/app/globals.css": {
     "mtime": 1797489970.0523517,
@@ -110,10 +110,10 @@
     "semantic_hash": "2881f2b4d051ece66faec0e486e56f7d"
   },
   "web/app/page.tsx": {
-    "mtime": 1797647570.0104544,
-    "seen": 1797705203.0577507,
-    "ast_hash": "2bdc087d135644a7b4fa6817b70f60ad",
-    "semantic_hash": "2bdc087d135644a7b4fa6817b70f60ad"
+    "mtime": 1797707748.548852,
+    "seen": 1797707752.9693046,
+    "ast_hash": "ee7b306e1d890409d7c755e9e7037b5a",
+    "semantic_hash": ""
   },
   "web/app/types.ts": {
     "mtime": 1797489970.050351,
@@ -128,8 +128,8 @@
     "semantic_hash": "908a6ed51d4f149e47aa4a9b2feba949"
   },
   "web/next-env.d.ts": {
-    "mtime": 1797643911.656356,
-    "seen": 1797705203.0577507,
+    "mtime": 1797707748.548852,
+    "seen": 1797707752.9693046,
     "ast_hash": "0e4a65e8b2b9aa3ed0f8957b9406bd41",
     "semantic_hash": "0e4a65e8b2b9aa3ed0f8957b9406bd41"
   },
@@ -152,2728 +152,2728 @@
     "semantic_hash": "b6e2829edd812d05567ee9624205f6dc"
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/.graphify_obsidian_manifest.json": {
-    "mtime": 1797705216.1674674,
-    "seen": 1797705313.801201,
+    "mtime": 1797707748.2443953,
+    "seen": 1797707752.9693046,
     "ast_hash": "e5d284373e9fa115003936aa54896b37",
     "semantic_hash": "e5d284373e9fa115003936aa54896b37",
     "ast_empty": true
   },
   "AGENTS.md": {
-    "mtime": 1797706035.9619048,
-    "seen": 1797706142.0514581,
-    "ast_hash": "3499a8a56b38b2ce4708396a4d7cd024",
+    "mtime": 1797707748.2430716,
+    "seen": 1797707752.9693046,
+    "ast_hash": "3648f831f2c816482ade6c54afde35ff",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797641027.370223,
-    "seen": 1797706142.0514581,
-    "ast_hash": "9a410355841f6711e8b5d8f7ba61503e",
+    "mtime": 1797707744.8723507,
+    "seen": 1797707752.9693046,
+    "ast_hash": "7cf5abde6d84bb197ba8f62f17a785fa",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesnode.md": {
-    "mtime": 1797705215.7805395,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3145874,
+    "seen": 1797707752.9693046,
     "ast_hash": "dd250723e8f771646bb37319bf28ee26",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesnode@24.md": {
-    "mtime": 1797705215.7715914,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3155873,
+    "seen": 1797707752.9693046,
     "ast_hash": "113ccbee39660497e0b79ba6340b4012",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesreact-dom.md": {
-    "mtime": 1797705215.7835443,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3155873,
+    "seen": 1797707752.9693046,
     "ast_hash": "27328e9547b56fc803148c4bed2876bb",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesreact-dom@19.md": {
-    "mtime": 1797705215.7737205,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3155873,
+    "seen": 1797707752.9693046,
     "ast_hash": "3b758517f041b09047f1326091a258c5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesreact.md": {
-    "mtime": 1797705215.7815442,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3155873,
+    "seen": 1797707752.9693046,
     "ast_hash": "6a71c820fd682ca4ca9163c5ce70e080",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesreact@19.md": {
-    "mtime": 1797705215.7727144,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.317262,
+    "seen": 1797707752.9693046,
     "ast_hash": "65421417680ff4c28d3b1b484fbbc42a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesthree.md": {
-    "mtime": 1797705215.784546,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.317262,
+    "seen": 1797707752.9693046,
     "ast_hash": "2f0d8a3b72b32972b1017c2f4cc4f40b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/@typesthree@0.183.md": {
-    "mtime": 1797705215.7751012,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.317262,
+    "seen": 1797707752.9693046,
     "ast_hash": "53b29d16d62cd26c4868d3e70f339ce3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/AUTHOR.md": {
-    "mtime": 1797705215.8348477,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.318293,
+    "seen": 1797707752.9693046,
     "ast_hash": "74a20916470a9a37267553943dbe52b5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Add.md": {
-    "mtime": 1797705215.9116795,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.318293,
+    "seen": 1797707752.9693046,
     "ast_hash": "a4e156e4b83aeb5099d090a105b40cc8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Anchor.md": {
-    "mtime": 1797705215.5506527,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.319298,
+    "seen": 1797707752.9693046,
     "ast_hash": "ecd00dfabaa827eddde3c5e74e40d109",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Anchor_1.md": {
-    "mtime": 1797705215.6081176,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.319298,
+    "seen": 1797707752.9693046,
     "ast_hash": "e087eeba82788dce0e80af8dd5f1fc95",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Anchor_2.md": {
-    "mtime": 1797705215.9556339,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.320371,
+    "seen": 1797707752.9693046,
     "ast_hash": "c6f070a712b5cb66f6590b68e2fcba7b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Anchor_3.md": {
-    "mtime": 1797705215.9858134,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.320371,
+    "seen": 1797707752.9693046,
     "ast_hash": "bd59b4c24d1f7764cf545fb1839bb7c3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Anchor_4.md": {
-    "mtime": 1797705216.0357978,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.320371,
+    "seen": 1797707752.9693046,
     "ast_hash": "a36ecab7088f5f5c4635cfc0133aa25d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/ApiError.md": {
-    "mtime": 1797705215.6251695,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3213763,
+    "seen": 1797707752.9693046,
     "ast_hash": "688db8adf1b22d9d403dbb4e8298a5ec",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/App.md": {
-    "mtime": 1797705215.598106,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3213763,
+    "seen": 1797707752.9693046,
     "ast_hash": "c81fadc0f63d07a79e7e8708831f7397",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/App_1.md": {
-    "mtime": 1797705215.6629229,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3223836,
+    "seen": 1797707752.9693046,
     "ast_hash": "127b416a031cdac636a3df89365fdca2",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/App_2.md": {
-    "mtime": 1797705215.6924806,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3223836,
+    "seen": 1797707752.9693046,
     "ast_hash": "5f48d0677092e4fd8a7cb2176088a3de",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Applied.md": {
-    "mtime": 1797705215.8573506,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3233745,
+    "seen": 1797707752.9693046,
     "ast_hash": "7590614b00eee54d01674a479292d216",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Archive.md": {
-    "mtime": 1797705215.6061175,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3233745,
+    "seen": 1797707752.9693046,
     "ast_hash": "366beb9c9cf555f81c3ae62634e9be4c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/ArtDirection.md": {
-    "mtime": 1797705215.6263177,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3233745,
+    "seen": 1797707752.9693046,
     "ast_hash": "f0800259f5b518930508246a1c90da2c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Bevel.md": {
-    "mtime": 1797705215.947611,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3233745,
+    "seen": 1797707752.9693046,
     "ast_hash": "1683e01c7e31ef8d91b7ec98f33568b6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Blender.md": {
-    "mtime": 1797705215.5971,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3247023,
+    "seen": 1797707752.9693046,
     "ast_hash": "439cb5aa8b02e60ec22b80d8a3eb4b13",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Boolean.md": {
-    "mtime": 1797705215.9486113,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3257148,
+    "seen": 1797707752.9693046,
     "ast_hash": "82028fade1611f85e7499d77886f676e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/BooleanOperation.md": {
-    "mtime": 1797705215.6323228,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3257148,
+    "seen": 1797707752.9693046,
     "ast_hash": "ac9df1c627e35fb36b082e030a527b25",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Bounds.md": {
-    "mtime": 1797705215.5496569,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3257148,
+    "seen": 1797707752.9693046,
     "ast_hash": "40adefcc728246bdfba59fd9184caa4d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Bounds_1.md": {
-    "mtime": 1797705215.609118,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3257148,
+    "seen": 1797707752.9693046,
     "ast_hash": "504e738bcd8fcf9939a8308f076cd440",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Box.md": {
-    "mtime": 1797705215.9596252,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.327182,
+    "seen": 1797707752.9693046,
     "ast_hash": "fc3b5163d54b83268bce414c162a2f6b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/BufWriter.md": {
-    "mtime": 1797705215.6604178,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.327182,
+    "seen": 1797707752.9693046,
     "ast_hash": "fedbd69f042d6736b39c430cffb369bc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/BuildRun.md": {
-    "mtime": 1797705215.607118,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.327182,
+    "seen": 1797707752.9693046,
     "ast_hash": "8e1d1b03626483cb9d1914a306b85da6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/CAPTURE_FRAME.md": {
-    "mtime": 1797705215.8553445,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3281872,
+    "seen": 1797707752.9693046,
     "ast_hash": "fe4c70cb51997931d1a30760cc20eb47",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/CRITIC.md": {
-    "mtime": 1797705215.8388484,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3281872,
+    "seen": 1797707752.9693046,
     "ast_hash": "e8295c485727ae26c60cce73e023b864",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/CUSTOM_2.md": {
-    "mtime": 1797705216.0499694,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3281872,
+    "seen": 1797707752.9693046,
     "ast_hash": "3c6f922838f0bb046ea4d48cc1a1b5e9",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Camera.md": {
-    "mtime": 1797705215.6436768,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3294208,
+    "seen": 1797707752.9693046,
     "ast_hash": "d1eecc0af6223692be36d9c24d819164",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Candidate.md": {
-    "mtime": 1797705215.610117,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3294208,
+    "seen": 1797707752.9693046,
     "ast_hash": "142a3c9d2f6dc02822d01a3eece51b1d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Canvas.md": {
-    "mtime": 1797705215.5476503,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3294208,
+    "seen": 1797707752.9693046,
     "ast_hash": "8247a5a753591c0cb2199174c1ab5029",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Cell.md": {
-    "mtime": 1797705215.5466497,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3307812,
+    "seen": 1797707752.9693046,
     "ast_hash": "ec199758602b5155ae30abe728714323",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Cell_1.md": {
-    "mtime": 1797705215.611576,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3307812,
+    "seen": 1797707752.9693046,
     "ast_hash": "c016fab653ba9bcc1aaac279a6e5d971",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Center.md": {
-    "mtime": 1797705216.0204747,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3319197,
+    "seen": 1797707752.9693046,
     "ast_hash": "7e6e9a413f19cabc9ecef25be85111a1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Client.md": {
-    "mtime": 1797705215.6614175,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3319197,
+    "seen": 1797707752.9693046,
     "ast_hash": "3547ff13877cea601d52a2067a1e548c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Cone.md": {
-    "mtime": 1797705215.9606242,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3319197,
+    "seen": 1797707752.9693046,
     "ast_hash": "4a0b5a1e7e2e28ca469298bffcd16dcc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Construction.md": {
-    "mtime": 1797705215.6343246,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.333433,
+    "seen": 1797707752.9693046,
     "ast_hash": "e665d7e4bad3a402c6e0e36c152174b7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Crease.md": {
-    "mtime": 1797705216.022474,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.333433,
+    "seen": 1797707752.9693046,
     "ast_hash": "ea70a0522f0e92c0cd1e6c359ceeb767",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/CurveSweep.md": {
-    "mtime": 1797705215.9971898,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3340712,
+    "seen": 1797707752.9693046,
     "ast_hash": "425bc06cb83c7a4c42574ef958f0f494",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Custom.md": {
-    "mtime": 1797705215.6541739,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.335076,
+    "seen": 1797707752.9693046,
     "ast_hash": "1bea827ebdededd242553638d59d6a5f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Custom_1.md": {
-    "mtime": 1797705215.9629092,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.335076,
+    "seen": 1797707752.9693046,
     "ast_hash": "798a0907b1166eb76574a3188cb908c8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Cylinder.md": {
-    "mtime": 1797705215.9639099,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.335076,
+    "seen": 1797707752.9693046,
     "ast_hash": "441ec7a64cc7b459b98e4b8908944b71",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/DIRECTIONS.md": {
-    "mtime": 1797705215.7252314,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.336076,
+    "seen": 1797707752.9693046,
     "ast_hash": "5916c908be93036dba6341870ecea0fd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/DIRECTOR.md": {
-    "mtime": 1797705215.8408494,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.336076,
+    "seen": 1797707752.9693046,
     "ast_hash": "5192320d88a79a16248558cc6683f94c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/DRAFT_1.md": {
-    "mtime": 1797705215.9158876,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3370752,
+    "seen": 1797707752.9693046,
     "ast_hash": "dbf5161c3c6962994b11a9a09d952045",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/DVec3.md": {
-    "mtime": 1797705215.829849,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3370752,
+    "seen": 1797707752.9693046,
     "ast_hash": "a5c6570a1b895c9abfdc9419cd57cf23",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Decision.md": {
-    "mtime": 1797705215.6273243,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3375778,
+    "seen": 1797707752.9693046,
     "ast_hash": "e39b9bbea205ff1f4f8d72af656ced94",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Difference.md": {
-    "mtime": 1797705215.9361732,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3375778,
+    "seen": 1797707752.9693046,
     "ast_hash": "cef29a6d104dca77b69bc65246503a60",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Draft.md": {
-    "mtime": 1797705215.6283228,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.338583,
+    "seen": 1797707752.9693046,
     "ast_hash": "a114a8d7ebaada9b4254372efdbce171",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Edit.md": {
-    "mtime": 1797705215.6241696,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.338583,
+    "seen": 1797707752.9693046,
     "ast_hash": "4e8eea078b3e6738089004f3e348d970",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Entry().md": {
-    "mtime": 1797705215.567085,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3395872,
+    "seen": 1797707752.9693046,
     "ast_hash": "9b512dad8b6589b5d929402fb2cb589a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Entry.md": {
-    "mtime": 1797705215.6001046,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3395872,
+    "seen": 1797707752.9693046,
     "ast_hash": "aaf49be42eb2d9f512272b80fbcef618",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/EventEntry.md": {
-    "mtime": 1797705215.5587325,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3395872,
+    "seen": 1797707752.9693046,
     "ast_hash": "188e9e4b9a35c4d05c7b402e93ae824b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Executed only in a fresh background Blender process..md": {
-    "mtime": 1797705215.9753158,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3405862,
+    "seen": 1797707752.9693046,
     "ast_hash": "bc9daac5876f533bf928787b4c0df804",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Extrude.md": {
-    "mtime": 1797705215.9981902,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3405862,
+    "seen": 1797707752.9693046,
     "ast_hash": "e288ccc92cdb0e77e5a080b6433cb956",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/FINAL_SIZE.md": {
-    "mtime": 1797705215.9795067,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.341586,
+    "seen": 1797707752.9693046,
     "ast_hash": "f1e310a51413c7556f02aaa04b1d3efd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Feature.md": {
-    "mtime": 1797705215.6584122,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.341586,
+    "seen": 1797707752.9693046,
     "ast_hash": "4b497623a34e0947c1e0fcb64db80b80",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/File.md": {
-    "mtime": 1797705215.70688,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.341586,
+    "seen": 1797707752.9693046,
     "ast_hash": "925d8da4942370a9b683bc076c624fd8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Finish.md": {
-    "mtime": 1797705215.6353228,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3425858,
+    "seen": 1797707752.9693046,
     "ast_hash": "aa60f003865b08dd9c921a903a84ea29",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Finish_1.md": {
-    "mtime": 1797705215.9136806,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3425858,
+    "seen": 1797707752.9693046,
     "ast_hash": "66cd88c2a42a2c5d515b3c1daf5f8c14",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Fit evaluated geometry from a model-chosen viewing direction..md": {
-    "mtime": 1797705215.9764833,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3425858,
+    "seen": 1797707752.9693046,
     "ast_hash": "a974d3e74d25f764720c692802f07a5e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Geometry.md": {
-    "mtime": 1797705215.6571765,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3438632,
+    "seen": 1797707752.9693046,
     "ast_hash": "644b178b4363a5e430c80fe6dcfbd809",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Geometry_1.md": {
-    "mtime": 1797705215.9700243,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3438632,
+    "seen": 1797707752.9693046,
     "ast_hash": "de3c6636a0235ae71d598f7240e02947",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Get-VisionProjectorPath().md": {
-    "mtime": 1797705215.8164606,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3448737,
+    "seen": 1797707752.9693046,
     "ast_hash": "1ea87ad4528313b75bac0b5c7ffd16fd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Grounding.md": {
-    "mtime": 1797705215.6594179,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3448737,
+    "seen": 1797707752.9693046,
     "ast_hash": "727e216a70440331d5dd40bb3cbbf27c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/HeaderMap.md": {
-    "mtime": 1797705215.9236517,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3448737,
+    "seen": 1797707752.9693046,
     "ast_hash": "32e9944b288770c6fefc9205602b13de",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Hit.md": {
-    "mtime": 1797705215.612581,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3461375,
+    "seen": 1797707752.9693046,
     "ast_hash": "881bef7b6269e8df217da2eef4436e66",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Index.md": {
-    "mtime": 1797705215.6139574,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3461375,
+    "seen": 1797707752.9693046,
     "ast_hash": "b45b8fda8e8d76e7a43af01e425c4d8d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Indicator().md": {
-    "mtime": 1797705215.569084,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3471408,
+    "seen": 1797707752.9693046,
     "ast_hash": "e420cbbd8c032df22b89f95daf65905e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Inset.md": {
-    "mtime": 1797705215.9991891,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3471408,
+    "seen": 1797707752.9693046,
     "ast_hash": "8fe255d11840a6ef3b43e4a8294c70f1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Inspect.md": {
-    "mtime": 1797705215.9147017,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3481543,
+    "seen": 1797707752.9693046,
     "ast_hash": "4e436895736a71fd47176a838acd2fda",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Intersect.md": {
-    "mtime": 1797705215.9371874,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3481543,
+    "seen": 1797707752.9693046,
     "ast_hash": "2cce5914fd47c229997ccbccb2022a84",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/IntoResponse.md": {
-    "mtime": 1797705215.9246516,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3481543,
+    "seen": 1797707752.9693046,
     "ast_hash": "45f10811904dd8bf73dd627439b5dce1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Job.md": {
-    "mtime": 1797705215.630324,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3481543,
+    "seen": 1797707752.9693046,
     "ast_hash": "023bec3f6a08f8509f355a8af944ef92",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/JobRequest.md": {
-    "mtime": 1797705215.6011114,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3504858,
+    "seen": 1797707752.9693046,
     "ast_hash": "a1096ee35657d46a5c4e249b84828512",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Json.md": {
-    "mtime": 1797705215.9256518,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3504858,
+    "seen": 1797707752.9693046,
     "ast_hash": "ce9bd066c290cc0bcf79996e49f1a076",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Lathe.md": {
-    "mtime": 1797705215.9639099,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3519328,
+    "seen": 1797707752.9693046,
     "ast_hash": "4d556cac978a7e1702b45b2a2d728c46",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Layout().md": {
-    "mtime": 1797705215.5750864,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3519328,
+    "seen": 1797707752.9693046,
     "ast_hash": "15e573ac5ba3372485762df66104b0bd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Light.md": {
-    "mtime": 1797705215.6446764,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3519328,
+    "seen": 1797707752.9693046,
     "ast_hash": "52715b4c0a039f6dec946d36fcfe396d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Loft.md": {
-    "mtime": 1797705216.0002854,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3529372,
+    "seen": 1797707752.9693046,
     "ast_hash": "3609bafe93303b9fb0c6785e196a5dbd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/MaterialRevision.md": {
-    "mtime": 1797705215.6461658,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3529372,
+    "seen": 1797707752.9693046,
     "ast_hash": "6b4549729d1a5b2750136e5d38ecc797",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Mesh.md": {
-    "mtime": 1797705215.6149645,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3539386,
+    "seen": 1797707752.9693046,
     "ast_hash": "c9925933d62eaf10c7ccec7bc82979ae",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Mesh_1.md": {
-    "mtime": 1797705216.0012903,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3539386,
+    "seen": 1797707752.9693046,
     "ast_hash": "4d21ebebf2db2ee024b922e1ce5c7791",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Modifier.md": {
-    "mtime": 1797705215.6364992,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3549466,
+    "seen": 1797707752.9693046,
     "ast_hash": "59e6c92cf226445216289be66e591069",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Mutex.md": {
-    "mtime": 1797705215.9276597,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3549466,
+    "seen": 1797707752.9693046,
     "ast_hash": "d1f94035505723b80e88d9ff9d91306b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/NOTE This file should not be edited.md": {
-    "mtime": 1797705215.8224604,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3559375,
+    "seen": 1797707752.9693046,
     "ast_hash": "a825bdec179d25330d8cccd662c1662a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Node.md": {
-    "mtime": 1797705215.617967,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3559375,
+    "seen": 1797707752.9693046,
     "ast_hash": "356d09e1a2d8f907c0cee92ec1b1cecb",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Object.md": {
-    "mtime": 1797705215.6189623,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3559375,
+    "seen": 1797707752.9693046,
     "ast_hash": "3b78b5284a60bb6ca52361976ded82fc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/P.md": {
-    "mtime": 1797705216.014436,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3559375,
+    "seen": 1797707752.9693046,
     "ast_hash": "e50fb75c0e7812e05d5672f22040dbcc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/PART_1.md": {
-    "mtime": 1797705215.980507,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3574414,
+    "seen": 1797707752.9693046,
     "ast_hash": "66b306b5752e8cd40ec095da1c5bb8df",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/PLAN_1.md": {
-    "mtime": 1797705215.9815066,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3574414,
+    "seen": 1797707752.9693046,
     "ast_hash": "594f5634e69aec1ced9c322188120c0c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/PREVIEW_SIZE.md": {
-    "mtime": 1797705215.9825065,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.358447,
+    "seen": 1797707752.9693046,
     "ast_hash": "25d825949347e1624cd4ba3347146bdf",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/PRIMITIVES.md": {
-    "mtime": 1797705216.0604334,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.358447,
+    "seen": 1797707752.9693046,
     "ast_hash": "2d0192659d272ef8d2900e8acf6c7736",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Part.md": {
-    "mtime": 1797705215.6376717,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.35964,
+    "seen": 1797707752.9693046,
     "ast_hash": "61f5b0534d15305b5c108ba3fee28f9b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Plan.md": {
-    "mtime": 1797705215.6471705,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.35964,
+    "seen": 1797707752.9693046,
     "ast_hash": "e6cf66e5ac3701b4e444114ab2c6b018",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Profile.md": {
-    "mtime": 1797705215.6386776,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.35964,
+    "seen": 1797707752.9693046,
     "ast_hash": "b09367b0f4f9c1197d1081693f8a5379",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Proposal.md": {
-    "mtime": 1797705215.648174,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3607717,
+    "seen": 1797707752.9693046,
     "ast_hash": "83af574d4024da4e1bb36254eb4afbfe",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Props.md": {
-    "mtime": 1797705215.557726,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3607717,
+    "seen": 1797707752.9693046,
     "ast_hash": "9300193fd46c2ffcc694ce16d5afb21f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/REPAIR.md": {
-    "mtime": 1797705215.845848,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3607717,
+    "seen": 1797707752.9693046,
     "ast_hash": "2146c4a80cbab8a2ffb140e801179181",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/REVIEW_2.md": {
-    "mtime": 1797705215.9838095,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3619337,
+    "seen": 1797707752.9693046,
     "ast_hash": "68edb47d24e69479d4240dbef2032fae",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/REVISE.md": {
-    "mtime": 1797705215.8478482,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3619337,
+    "seen": 1797707752.9693046,
     "ast_hash": "323a3def6c4ec36d47156816a127a923",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Receiver.md": {
-    "mtime": 1797705215.7078798,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.362938,
+    "seen": 1797707752.9693046,
     "ast_hash": "fe959864a2f53f4632355704e973395d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Repeat.md": {
-    "mtime": 1797705215.6396835,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.362938,
+    "seen": 1797707752.9693046,
     "ast_hash": "e79e87c4fb3fe5ce78c97aec7d8747b8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Response.md": {
-    "mtime": 1797705215.9286582,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.362938,
+    "seen": 1797707752.9693046,
     "ast_hash": "20b1e787ad464004881c059f11b479f4",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Reverse.md": {
-    "mtime": 1797705215.8623047,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3639472,
+    "seen": 1797707752.9693046,
     "ast_hash": "aced70d50c682a012f2babc8479c5159",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Review.md": {
-    "mtime": 1797705215.623169,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3639472,
+    "seen": 1797707752.9693046,
     "ast_hash": "6e235422f61bcdfe9a9a7e8f33a2a281",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Review_1.md": {
-    "mtime": 1797705215.649174,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3639472,
+    "seen": 1797707752.9693046,
     "ast_hash": "3dff89f5582e995562404a2b08f38a38",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Runtime.md": {
-    "mtime": 1797705215.6021178,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3650506,
+    "seen": 1797707752.9693046,
     "ast_hash": "ddd74ed856b151fcefb741be947078e2",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/RwLock.md": {
-    "mtime": 1797705215.9298396,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3650506,
+    "seen": 1797707752.9693046,
     "ast_hash": "b4a32913a3cf86171ad2f078df5a53cd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/SHOT_1.md": {
-    "mtime": 1797705215.9868152,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3664732,
+    "seen": 1797707752.9693046,
     "ast_hash": "b142ef8d8f512dc2ccc352e15e308d91",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/SYSTEM.md": {
-    "mtime": 1797705215.9216523,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3669767,
+    "seen": 1797707752.9693046,
     "ast_hash": "f917d15be2f4f359d41a62130271bfab",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Scene.md": {
-    "mtime": 1797705215.6051173,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3669767,
+    "seen": 1797707752.9693046,
     "ast_hash": "e588f5fc15bcb142c1ff22707c22d9dd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Section.md": {
-    "mtime": 1797705215.656176,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3669767,
+    "seen": 1797707752.9693046,
     "ast_hash": "bc736898aab648c75dd1162ab4fa51d8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Sector.md": {
-    "mtime": 1797705216.0234735,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.368202,
+    "seen": 1797707752.9693046,
     "ast_hash": "90ef4a88a82d08d11da7bbc414ab05b8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Sender.md": {
-    "mtime": 1797705215.7088802,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.368202,
+    "seen": 1797707752.9693046,
     "ast_hash": "bcef4b75e68fd1bcf1e8a3eb39b8c5b5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Shape.md": {
-    "mtime": 1797705215.641677,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3692186,
+    "seen": 1797707752.9693046,
     "ast_hash": "2daefd33e023364303d663f8cc626d36",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Shot.md": {
-    "mtime": 1797705215.6511767,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3692186,
+    "seen": 1797707752.9693046,
     "ast_hash": "abdca1b7acb7202cc1b6e7b8169c2ece",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Sphere.md": {
-    "mtime": 1797705215.9664211,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3702087,
+    "seen": 1797707752.9693046,
     "ast_hash": "19cc1a136fad989b71fe9fcb498748ba",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Stage.md": {
-    "mtime": 1797705215.6313233,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3702087,
+    "seen": 1797707752.9693046,
     "ast_hash": "5ea08d3bb9fcfbfa9e3ef8faf463007d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Stale.md": {
-    "mtime": 1797705215.8583515,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3702087,
+    "seen": 1797707752.9693046,
     "ast_hash": "eef7adcce0253e47601b82c8c3fbe2b5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Start-KefDomain.ps1.md": {
-    "mtime": 1797705215.815461,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3702087,
+    "seen": 1797707752.9693046,
     "ast_hash": "2cbce5952fa5605a7b688d13f96bb560",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Start-LocalProcess().md": {
-    "mtime": 1797705215.818459,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.371634,
+    "seen": 1797707752.9693046,
     "ast_hash": "51b3d500461b0f2c35a60a45e4d73bb6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/State.md": {
-    "mtime": 1797705215.930846,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.371634,
+    "seen": 1797707752.9693046,
     "ast_hash": "7df8b8e95b0e0d4ec74e3a88f04b9a0e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/StatusCode.md": {
-    "mtime": 1797705215.9318447,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.371634,
+    "seen": 1797707752.9693046,
     "ast_hash": "17bf821709e2c185f8b5e2fd8296da31",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/StudioStage.md": {
-    "mtime": 1797705215.6521747,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3730338,
+    "seen": 1797707752.9693046,
     "ast_hash": "49dee1a0f8c233cb54119be328b7c396",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Subdivision.md": {
-    "mtime": 1797705215.9496205,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3730338,
+    "seen": 1797707752.9693046,
     "ast_hash": "ff0731ce312cd29687c137e6beed8bbe",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Support.md": {
-    "mtime": 1797705215.6531744,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.374039,
+    "seen": 1797707752.9693046,
     "ast_hash": "ec84f8886e6079385ec84d97b8f1bf2c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Surface.md": {
-    "mtime": 1797705216.024475,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.374039,
+    "seen": 1797707752.9693046,
     "ast_hash": "5f7b352522e7b2ac2fa2fe8a00ba6849",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Survey.md": {
-    "mtime": 1797705215.6201649,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.374039,
+    "seen": 1797707752.9693046,
     "ast_hash": "f2e8c958c3950bcfb704a767594145d6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Sweep.md": {
-    "mtime": 1797705216.002766,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.375039,
+    "seen": 1797707752.9693046,
     "ast_hash": "cad1e3f86ef47fb57beacb9b18f81000",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Test-LocalPort().md": {
-    "mtime": 1797705215.8194594,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.375039,
+    "seen": 1797707752.9693046,
     "ast_hash": "491d7d23bc88cf7435527895d315662c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Texture.md": {
-    "mtime": 1797705215.6426778,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3760483,
+    "seen": 1797707752.9693046,
     "ast_hash": "bed027da4fc1d4d16a046101f5d6d7c5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Triangle.md": {
-    "mtime": 1797705215.6211703,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3760483,
+    "seen": 1797707752.9693046,
     "ast_hash": "161a61a0c01b97cf7f2cb58909f14ecd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Union.md": {
-    "mtime": 1797705215.9386058,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3760483,
+    "seen": 1797707752.9693046,
     "ast_hash": "63714189fb0182f0ebb87629da7a1d38",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/V.md": {
-    "mtime": 1797705215.7409036,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3770397,
+    "seen": 1797707752.9693046,
     "ast_hash": "f856bd8a134629505a98ba022deb3c37",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/V_1.md": {
-    "mtime": 1797705215.9576402,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3770397,
+    "seen": 1797707752.9693046,
     "ast_hash": "74255b983f80a1d0bb354308f3527d69",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/V_2.md": {
-    "mtime": 1797705216.0102108,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3770397,
+    "seen": 1797707752.9693046,
     "ast_hash": "9cc6ce9638c80ba1e5147a23d9a1ffb8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Value.md": {
-    "mtime": 1797705215.6730032,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3783176,
+    "seen": 1797707752.9693046,
     "ast_hash": "4e5b4fc4e39207485ef3ada9119f1025",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Value_1.md": {
-    "mtime": 1797705215.6914804,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3783176,
+    "seen": 1797707752.9693046,
     "ast_hash": "01c1262507d8f67fc129aff1d40fdf37",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Value_2.md": {
-    "mtime": 1797705215.7038798,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3783176,
+    "seen": 1797707752.9693046,
     "ast_hash": "ca8bd337008add2d3d01ca3620197525",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Value_3.md": {
-    "mtime": 1797705215.8612993,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.379487,
+    "seen": 1797707752.9693046,
     "ast_hash": "6fbf50f977bdaa5b784e45c94c1ccaaf",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Value_4.md": {
-    "mtime": 1797705216.0635178,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.379487,
+    "seen": 1797707752.9693046,
     "ast_hash": "7af14996c1a06f1a8dae4ca256f3f7dd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Vec.md": {
-    "mtime": 1797705215.5600803,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3804922,
+    "seen": 1797707752.9693046,
     "ast_hash": "bd3ba1856c0c60456d3c671eede10660",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/View.md": {
-    "mtime": 1797705215.5630841,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3814926,
+    "seen": 1797707752.9693046,
     "ast_hash": "7b03229adc517b9c960ad1ef96952584",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Viewport().md": {
-    "mtime": 1797705215.5660846,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3814926,
+    "seen": 1797707752.9693046,
     "ast_hash": "f573b9534523c50cdab216dd980fe7fd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Wait-LocalPort().md": {
-    "mtime": 1797705215.8204608,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3814926,
+    "seen": 1797707752.9693046,
     "ast_hash": "5eccb52243143e633ae92e50b9bf6580",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Workbench().md": {
-    "mtime": 1797705215.5710857,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3814926,
+    "seen": 1797707752.9693046,
     "ast_hash": "8e0876187fd682dae1d25463e4645c49",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/Workspace.md": {
-    "mtime": 1797705215.5610867,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3829389,
+    "seen": 1797707752.9693046,
     "ast_hash": "ba9e90e480c982112bcb50b0cf3fbb0e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/World.md": {
-    "mtime": 1797705215.5456533,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3829389,
+    "seen": 1797707752.9693046,
     "ast_hash": "19788b0c8b89a8317583f27b245ead81",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/World_1.md": {
-    "mtime": 1797705215.603117,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3829389,
+    "seen": 1797707752.9693046,
     "ast_hash": "c34e0d6f0e8601ca0ee19469748d4bfa",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 0.md": {
-    "mtime": 1797705216.14323,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.383943,
+    "seen": 1797707752.9693046,
     "ast_hash": "b2f21cdad90b0a4bd01407225d77963e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 1.md": {
-    "mtime": 1797705216.1442466,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3849483,
+    "seen": 1797707752.9693046,
     "ast_hash": "41638a452f57ba457aee03132d3488ad",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 10.md": {
-    "mtime": 1797705216.154829,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3849483,
+    "seen": 1797707752.9693046,
     "ast_hash": "c3e339a0be3a5ee32d7fb0a1779e8d01",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 11.md": {
-    "mtime": 1797705216.1568294,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3859477,
+    "seen": 1797707752.9693046,
     "ast_hash": "3b391fa98f50086282d67165ff44968c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 12.md": {
-    "mtime": 1797705216.1573343,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3859477,
+    "seen": 1797707752.9693046,
     "ast_hash": "87075357ab3b9638b3ea2044ab20e55e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 13.md": {
-    "mtime": 1797705216.1583405,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3859477,
+    "seen": 1797707752.9693046,
     "ast_hash": "46e07f565c992be9909b4b7f7096495a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 14.md": {
-    "mtime": 1797705216.1593401,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3869977,
+    "seen": 1797707752.9693046,
     "ast_hash": "4c0fa1a03b3c3ea79fd4ff6249b1c813",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 15.md": {
-    "mtime": 1797705216.16134,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3869977,
+    "seen": 1797707752.9693046,
     "ast_hash": "6b32478609bdec4982e60b07cd249f45",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 16.md": {
-    "mtime": 1797705216.1623423,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.388012,
+    "seen": 1797707752.9693046,
     "ast_hash": "1df7ededdfb4fdb9872b2cd4503dc2c2",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 17.md": {
-    "mtime": 1797705216.16334,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.388012,
+    "seen": 1797707752.9693046,
     "ast_hash": "65277d5bd9d8fc9e74c3ba6522e9bb37",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 18.md": {
-    "mtime": 1797705216.1643398,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3890042,
+    "seen": 1797707752.9693046,
     "ast_hash": "0e42f041d28a698b781a618397946ce1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 19.md": {
-    "mtime": 1797705216.1654615,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3890042,
+    "seen": 1797707752.9693046,
     "ast_hash": "417f4f6e32887cf2610fe663decc9a14",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 2.md": {
-    "mtime": 1797705216.145252,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3900037,
+    "seen": 1797707752.9693046,
     "ast_hash": "a837cc0f913942c7ca4bcafbf786f742",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 3.md": {
-    "mtime": 1797705216.146252,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3900037,
+    "seen": 1797707752.9693046,
     "ast_hash": "4df0f18c47b9c415d5e70fa7e1bac576",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 4.md": {
-    "mtime": 1797705216.148252,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3900037,
+    "seen": 1797707752.9693046,
     "ast_hash": "44c5477d87044b6e104ede80cd0ac40f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 5.md": {
-    "mtime": 1797705216.1492524,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3900037,
+    "seen": 1797707752.9693046,
     "ast_hash": "8c207661bf96d0a5ed7af6bbc43982e1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 6.md": {
-    "mtime": 1797705216.1505356,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.391497,
+    "seen": 1797707752.9693046,
     "ast_hash": "35b6e2355573245afadacd52ccc96263",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 7.md": {
-    "mtime": 1797705216.1516652,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.391497,
+    "seen": 1797707752.9693046,
     "ast_hash": "a3868940d080019e614cea63dd2bc51d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 8.md": {
-    "mtime": 1797705216.1528232,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.391497,
+    "seen": 1797707752.9693046,
     "ast_hash": "aaec85f369c5d407a9cb7f6e304b4027",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/_COMMUNITY_Community 9.md": {
-    "mtime": 1797705216.1538289,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3928542,
+    "seen": 1797707752.9693046,
     "ast_hash": "2d2f2a78e3ebc3f0cf819d5536dfb1be",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/adaptive_xyz_places_512_targets_on_transformed_facets().md": {
-    "mtime": 1797705215.9351633,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3928542,
+    "seen": 1797707752.9693046,
     "ast_hash": "cbb842741b84cced4c7d9f1f18a071be",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/allowJs.md": {
-    "mtime": 1797705215.7489045,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3938596,
+    "seen": 1797707752.9693046,
     "ast_hash": "974dd7f384baa9b61131e9c8ba421927",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/anyhow.md": {
-    "mtime": 1797705216.1011817,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3938596,
+    "seen": 1797707752.9693046,
     "ast_hash": "5a030bfca0012453533964c48bcaefb4",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/arc.md": {
-    "mtime": 1797705216.1031787,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3938596,
+    "seen": 1797707752.9693046,
     "ast_hash": "6b5ca6e675281df6cf5645dcb70706df",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/area().md": {
-    "mtime": 1797705215.5761416,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3938596,
+    "seen": 1797707752.9693046,
     "ast_hash": "b4467a2ec8b96f6c2ea4f3d5f0c680e7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/art_direction().md": {
-    "mtime": 1797705216.0457976,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3952198,
+    "seen": 1797707752.9693046,
     "ast_hash": "5145a142e568a8f9b991fb12a8730419",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/art_review().md": {
-    "mtime": 1797705216.0467975,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3952198,
+    "seen": 1797707752.9693046,
     "ast_hash": "1c3110ccb1f8c3fdde768e1741e36d85",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/artist.py.md": {
-    "mtime": 1797705215.9710639,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3952198,
+    "seen": 1797707752.9693046,
     "ast_hash": "70aba45e2adda1347cfd226b6d27e3dd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/artist.rs.md": {
-    "mtime": 1797705215.8308487,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3962252,
+    "seen": 1797707752.9693046,
     "ast_hash": "18dfdca8a0b458a4862b06c8a309e5dc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/ast.md": {
-    "mtime": 1797705216.1209064,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3971074,
+    "seen": 1797707752.9693046,
     "ast_hash": "5618f06ed5d43604fe1d06f0cb07ce41",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/asyncreadext.md": {
-    "mtime": 1797705216.0851822,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3971074,
+    "seen": 1797707752.9693046,
     "ast_hash": "8964fdd16d02b5ca507f5a33cb3e06ee",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/asyncwriteext.md": {
-    "mtime": 1797705216.0861819,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3971074,
+    "seen": 1797707752.9693046,
     "ast_hash": "861cc8bf76b46b69a5b6954af92cca7b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/bail.md": {
-    "mtime": 1797705216.0871816,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3982172,
+    "seen": 1797707752.9693046,
     "ast_hash": "d32517310b308b90975cbb94288aa7c7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/beam().md": {
-    "mtime": 1797705215.5771475,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3982172,
+    "seen": 1797707752.9693046,
     "ast_hash": "c066427d49e6a9ae847348a76edccbb7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/binaryheap.md": {
-    "mtime": 1797705216.0715175,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3982172,
+    "seen": 1797707752.9693046,
     "ast_hash": "3775e192f3036b961ac672c9aa76ce63",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/blender.rs.md": {
-    "mtime": 1797705215.8518555,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3995514,
+    "seen": 1797707752.9693046,
     "ast_hash": "b1b9fa8f48e4364a44dd99651fa19a92",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/bmesh.md": {
-    "mtime": 1797705216.122906,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3995514,
+    "seen": 1797707752.9693046,
     "ast_hash": "818d0e08af4862621bf3acad938f270e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/bounds_components().md": {
-    "mtime": 1797705215.835848,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.3995514,
+    "seen": 1797707752.9693046,
     "ast_hash": "45787de7415ff7438d3e1718dec11a67",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/bpy.md": {
-    "mtime": 1797705216.1239061,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4008677,
+    "seen": 1797707752.9693046,
     "ast_hash": "1d87b1058d99a9f963b9efb85ad4dd9c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/btreeset.md": {
-    "mtime": 1797705216.1188996,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4008677,
+    "seen": 1797707752.9693046,
     "ast_hash": "e8403791c85e493f819a9c4ea91a3a48",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/build().md": {
-    "mtime": 1797705215.5833073,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.401873,
+    "seen": 1797707752.9693046,
     "ast_hash": "b8882bff1acebb730f6bd699bfe1b067",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/build()_1.md": {
-    "mtime": 1797705215.9921882,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.401873,
+    "seen": 1797707752.9693046,
     "ast_hash": "94360d3d678fb8b5dbb6efeba2faf10d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/build.md": {
-    "mtime": 1797705215.8254604,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.401873,
+    "seen": 1797707752.9693046,
     "ast_hash": "a86a1805212cd6491e4752d6b6d81386",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/candidate_rank().md": {
-    "mtime": 1797705215.8368485,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4033003,
+    "seen": 1797707752.9693046,
     "ast_hash": "a950744bc1b4175089758cd10ffd8d14",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/caps_and_sides().md": {
-    "mtime": 1797705215.9931889,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4033003,
+    "seen": 1797707752.9693046,
     "ast_hash": "098f4fcd549f2fc72febd1331c353da0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/capture().md": {
-    "mtime": 1797705215.584632,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4045978,
+    "seen": 1797707752.9693046,
     "ast_hash": "2e629629c4b40697c96243d0a5caaa8d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/center_rays().md": {
-    "mtime": 1797705215.586636,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4045978,
+    "seen": 1797707752.9693046,
     "ast_hash": "c3064e0d94549ab7649c4dd97e8c1b0d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/clear().md": {
-    "mtime": 1797705215.5640838,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4056122,
+    "seen": 1797707752.9693046,
     "ast_hash": "86d4c2a9ff159c0484a4005b68204576",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/clearance().md": {
-    "mtime": 1797705216.017475,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4056122,
+    "seen": 1797707752.9693046,
     "ast_hash": "5cce3f2f12ea8864322e27fe55b0b88b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/clock.md": {
-    "mtime": 1797705215.7910216,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4056122,
+    "seen": 1797707752.9693046,
     "ast_hash": "2aee7eadf8c1b5d60f14a9b1a64ac993",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/color().md": {
-    "mtime": 1797705215.9396117,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4056122,
+    "seen": 1797707752.9693046,
     "ast_hash": "60fbd1841bc7449d7f3decadcc5931cc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/colors.md": {
-    "mtime": 1797705215.7920258,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4071162,
+    "seen": 1797707752.9693046,
     "ast_hash": "7cb55437bee75d6624367c546f2f6f60",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/command.md": {
-    "mtime": 1797705216.0881815,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4071162,
+    "seen": 1797707752.9693046,
     "ast_hash": "9c3fa6cfc3e513e324e5822cc3554e16",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/compilerOptions.md": {
-    "mtime": 1797705215.7479036,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4071162,
+    "seen": 1797707752.9693046,
     "ast_hash": "ea008bd674aafdece6a3322e9f323c1d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/config.md": {
-    "mtime": 1797705215.8124602,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4083772,
+    "seen": 1797707752.9693046,
     "ast_hash": "f097b81f0b5516d4f78127a819a68a08",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/construct().md": {
-    "mtime": 1797705215.9416106,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4083772,
+    "seen": 1797707752.9693046,
     "ast_hash": "818afda80ab78947c959a945cc9ab798",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/construction_schema_requires_samples_for_both_planned_faces().md": {
-    "mtime": 1797705216.0487978,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4093769,
+    "seen": 1797707752.9693046,
     "ast_hash": "4e6cfb30f45a48abb5711162bda4223c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/context.md": {
-    "mtime": 1797705216.0891817,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4098809,
+    "seen": 1797707752.9693046,
     "ast_hash": "77d19186326b9eb4bb5e07b1b172f6ef",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/coordinates_cannot_be_supplied_by_the_model().md": {
-    "mtime": 1797705215.9426098,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4098809,
+    "seen": 1797707752.9693046,
     "ast_hash": "3977babe0c7891a222f763f255d039fe",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/cross().md": {
-    "mtime": 1797705215.9961894,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4098809,
+    "seen": 1797707752.9693046,
     "ast_hash": "8138942497cbabe2c950b88cf61ce068",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/custom().md": {
-    "mtime": 1797705216.0509763,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4098809,
+    "seen": 1797707752.9693046,
     "ast_hash": "468dc06c00e1d4254a7d4613d3a3d0c3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/decode_capture().md": {
-    "mtime": 1797705215.8563504,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4113488,
+    "seen": 1797707752.9693046,
     "ast_hash": "8e66ea8e3a855c3b9b20b85d2672e698",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/defaultbodylimit.md": {
-    "mtime": 1797705216.1041796,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4113488,
+    "seen": 1797707752.9693046,
     "ast_hash": "3f36825334690d3617adfa6bc4daaa31",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dependencies.md": {
-    "mtime": 1797705215.7970245,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4123538,
+    "seen": 1797707752.9693046,
     "ast_hash": "8cc0737fd3c3f0d7c9b23d485933db62",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/deserialize.md": {
-    "mtime": 1797705216.0725186,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4123538,
+    "seen": 1797707752.9693046,
     "ast_hash": "933a275db567b406d07bb167c524300f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/deserializeowned.md": {
-    "mtime": 1797705216.1349068,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.413354,
+    "seen": 1797707752.9693046,
     "ast_hash": "9252db47f69796e5810242a396375b29",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dev.md": {
-    "mtime": 1797705215.8264606,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.413354,
+    "seen": 1797707752.9693046,
     "ast_hash": "51f45348969821c32b930b7fa6fe59c4",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/devDependencies.md": {
-    "mtime": 1797705215.7705922,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.413354,
+    "seen": 1797707752.9693046,
     "ast_hash": "d03d316aa3c396a838d3d2a050c36248",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/direction().md": {
-    "mtime": 1797705215.5917532,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4143531,
+    "seen": 1797707752.9693046,
     "ast_hash": "a94108f69089f31f086864d358ca593b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-accept().md": {
-    "mtime": 1797705215.6754758,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4143531,
+    "seen": 1797707752.9693046,
     "ast_hash": "5628f76b9fb82d29f298d6be0a31f671",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-art_candidates().md": {
-    "mtime": 1797705215.6639285,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.415354,
+    "seen": 1797707752.9693046,
     "ast_hash": "67342a617c31e44d594200bdeab13a88",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-art_reply().md": {
-    "mtime": 1797705215.6653876,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.415354,
+    "seen": 1797707752.9693046,
     "ast_hash": "db98c916ec10c6a0496e889fb8a9b8d9",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-artist().md": {
-    "mtime": 1797705215.6663942,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.416355,
+    "seen": 1797707752.9693046,
     "ast_hash": "005b910e35f0579b9cdc60c2b7190d47",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-axis_ray().md": {
-    "mtime": 1797705215.7369041,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.416355,
+    "seen": 1797707752.9693046,
     "ast_hash": "a8f0d631c15592fb14dbf3e652a5e530",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-bind().md": {
-    "mtime": 1797705216.0284755,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.417354,
+    "seen": 1797707752.9693046,
     "ast_hash": "fd589ae4176b35317c2091536d1a3a0e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-bounds().md": {
-    "mtime": 1797705215.7429047,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4178572,
+    "seen": 1797707752.9693046,
     "ast_hash": "023ef064fbf52266b9ee5a406100a0ec",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-build().md": {
-    "mtime": 1797705215.7379045,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4178572,
+    "seen": 1797707752.9693046,
     "ast_hash": "834a54dce9cd1db7ab917b8b849626aa",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-build()_1.md": {
-    "mtime": 1797705215.8528485,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.418861,
+    "seen": 1797707752.9693046,
     "ast_hash": "27606c7b1e07e6a867032c141cf375f6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-candidate().md": {
-    "mtime": 1797705215.7262385,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.418861,
+    "seen": 1797707752.9693046,
     "ast_hash": "395931510ea8094d4fea6757ea5ba215",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-center().md": {
-    "mtime": 1797705215.7118814,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4218636,
+    "seen": 1797707752.9693046,
     "ast_hash": "1c7e6c0576ed40df9cff26b8fd93e0c2",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-change().md": {
-    "mtime": 1797705215.6764815,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4218636,
+    "seen": 1797707752.9693046,
     "ast_hash": "2cf6a386c8df7429a60b1cfe5f433547",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-child().md": {
-    "mtime": 1797705215.7132256,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4218636,
+    "seen": 1797707752.9693046,
     "ast_hash": "169f18ef336fb26a44b835401f1f478c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-closest().md": {
-    "mtime": 1797705215.7439032,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4228656,
+    "seen": 1797707752.9693046,
     "ast_hash": "f1bee2e249e5f95058c9fd1284d23682",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-cmp().md": {
-    "mtime": 1797705215.7202313,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4228656,
+    "seen": 1797707752.9693046,
     "ast_hash": "1254a56132b17cf0cbf7dcff33f071e8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-command().md": {
-    "mtime": 1797705215.8541408,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4238653,
+    "seen": 1797707752.9693046,
     "ast_hash": "eab0aabb6bfa3b29535b6c1bfe0bf87d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-contains().md": {
-    "mtime": 1797705215.7142315,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4238653,
+    "seen": 1797707752.9693046,
     "ast_hash": "ae1216d03c6b4afc0289c54f71e3c403",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-discover().md": {
-    "mtime": 1797705215.6784813,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4238653,
+    "seen": 1797707752.9693046,
     "ast_hash": "8ec0f58c4c1b27572e1b31db941f09ea",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-display().md": {
-    "mtime": 1797705215.922652,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4248655,
+    "seen": 1797707752.9693046,
     "ast_hash": "b94808427edf9b221423e0231d07b10c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-distance2().md": {
-    "mtime": 1797705215.715232,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4248655,
+    "seen": 1797707752.9693046,
     "ast_hash": "a00f2be5fcde8699204b88fe3b4beb27",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-eq().md": {
-    "mtime": 1797705215.723232,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4258654,
+    "seen": 1797707752.9693046,
     "ast_hash": "da3f2b57b05d817489b3b36a1fb24d10",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-event().md": {
-    "mtime": 1797705215.6794817,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4258654,
+    "seen": 1797707752.9693046,
     "ast_hash": "020165738d18c4663715f5841b872f6b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-half().md": {
-    "mtime": 1797705215.7162316,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4258654,
+    "seen": 1797707752.9693046,
     "ast_hash": "fcbd67ea98497bedc52b02ffc69fe6ee",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-has_detail().md": {
-    "mtime": 1797705215.7389042,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4258654,
+    "seen": 1797707752.9693046,
     "ast_hash": "198525a15152acdebd7c84dc0a6754a1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-infer().md": {
-    "mtime": 1797705215.680482,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.427369,
+    "seen": 1797707752.9693046,
     "ast_hash": "385f13a9d34a6d9e76e966af4082d0a2",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-into_response().md": {
-    "mtime": 1797705215.866306,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4283745,
+    "seen": 1797707752.9693046,
     "ast_hash": "9b6a1a4f73c4a612aab33e5f852b8b02",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-localize().md": {
-    "mtime": 1797705215.7282314,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4283745,
+    "seen": 1797707752.9693046,
     "ast_hash": "5046c70116de1f2c7b53bb00fd226b74",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-nearest().md": {
-    "mtime": 1797705215.7292314,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4283745,
+    "seen": 1797707752.9693046,
     "ast_hash": "6d576900712cd9e99940c27f60859abe",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-nearest()_1.md": {
-    "mtime": 1797705215.739903,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4283745,
+    "seen": 1797707752.9693046,
     "ast_hash": "6ef0d9b9317bc455a872f930b9c38a70",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-new().md": {
-    "mtime": 1797705215.7305703,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4298148,
+    "seen": 1797707752.9693046,
     "ast_hash": "66f4ec0c42d2466020950f8e10b2a82d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-open().md": {
-    "mtime": 1797705215.6987467,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4298148,
+    "seen": 1797707752.9693046,
     "ast_hash": "2b5d04820b495c13682f520ca1fc4ac8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-partial_cmp().md": {
-    "mtime": 1797705215.7242322,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.43082,
+    "seen": 1797707752.9693046,
     "ast_hash": "5e768ace1ddab7ed14f990a73ac6b457",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-path().md": {
-    "mtime": 1797705215.7007475,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.43082,
+    "seen": 1797707752.9693046,
     "ast_hash": "3e81aea3b942cee185b6317bb056ef96",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-phase().md": {
-    "mtime": 1797705215.6814816,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4318876,
+    "seen": 1797707752.9693046,
     "ast_hash": "9896eee8f03509fc502c15e4b0dd4fe1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-point().md": {
-    "mtime": 1797705215.7182312,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4318876,
+    "seen": 1797707752.9693046,
     "ast_hash": "a6de5439269f5ee8ba0cf7fb8fd1aeb6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-poll().md": {
-    "mtime": 1797705215.682481,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4318876,
+    "seen": 1797707752.9693046,
     "ast_hash": "a6b1cbd8af157128e0aeb851d6f547ee",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-ray().md": {
-    "mtime": 1797705215.7449043,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4318876,
+    "seen": 1797707752.9693046,
     "ast_hash": "b9ff21b4ddf4fe323e53a1c4f9c5a986",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-read().md": {
-    "mtime": 1797705215.6844811,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.433314,
+    "seen": 1797707752.9693046,
     "ast_hash": "14fae3b76cd96e80e1fee3e4bb33d0d6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-record().md": {
-    "mtime": 1797705215.7017548,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.433314,
+    "seen": 1797707752.9693046,
     "ast_hash": "322d4e46c2006525c619c471f8078593",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-refresh().md": {
-    "mtime": 1797705215.6854815,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4343197,
+    "seen": 1797707752.9693046,
     "ast_hash": "42658439d35359081bf870ed686a44bd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-relative_site().md": {
-    "mtime": 1797705215.7315764,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4343197,
+    "seen": 1797707752.9693046,
     "ast_hash": "f2700ff4e3dff1fb32157486828fbb58",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-resolve().md": {
-    "mtime": 1797705215.9878154,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4353218,
+    "seen": 1797707752.9693046,
     "ast_hash": "835d42465f5c4c8b7878bc97c577299c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-run().md": {
-    "mtime": 1797705215.6864803,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4353218,
+    "seen": 1797707752.9693046,
     "ast_hash": "703238c124e4730f389df423b0f23a10",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-run_studio().md": {
-    "mtime": 1797705215.6934812,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4363186,
+    "seen": 1797707752.9693046,
     "ast_hash": "8727f9aabf878de8639db51fa1e36b62",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-samples().md": {
-    "mtime": 1797705215.9898167,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4363186,
+    "seen": 1797707752.9693046,
     "ast_hash": "fe5d9476a7c323f2db61203cd7697ab5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-scene_changed().md": {
-    "mtime": 1797705215.6874819,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4363186,
+    "seen": 1797707752.9693046,
     "ast_hash": "97440a45fdafc0adc41d6102edccf61b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-snapshot().md": {
-    "mtime": 1797705215.6740036,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4373186,
+    "seen": 1797707752.9693046,
     "ast_hash": "2ec2493473151e7ec8e6e576d8fee53f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-status().md": {
-    "mtime": 1797705215.6884809,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4373186,
+    "seen": 1797707752.9693046,
     "ast_hash": "2bc4642b47bc2f6384e45736384e9db9",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-studio_build_stage().md": {
-    "mtime": 1797705215.6954806,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4385335,
+    "seen": 1797707752.9693046,
     "ast_hash": "4e5b725801ffb9414ee7179b0118e1c8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-studio_infer().md": {
-    "mtime": 1797705216.0437968,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4385335,
+    "seen": 1797707752.9693046,
     "ast_hash": "bc70ebd700e6b7520d49ed46c9bb867e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-studio_render().md": {
-    "mtime": 1797705215.6964817,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4395337,
+    "seen": 1797707752.9693046,
     "ast_hash": "8e51fcce460d08e9a91bd34330042793",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-studio_restyle().md": {
-    "mtime": 1797705215.6977425,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4395337,
+    "seen": 1797707752.9693046,
     "ast_hash": "41fe6c43df3678995de581757831b3ce",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-surface().md": {
-    "mtime": 1797705215.7325754,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4405332,
+    "seen": 1797707752.9693046,
     "ast_hash": "e46cb29993b9150cc50b94733bbe2ce6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-surface_sites().md": {
-    "mtime": 1797705215.7338984,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4405332,
+    "seen": 1797707752.9693046,
     "ast_hash": "2654cfc81311021757ae99cc7a3d1c9f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-survey().md": {
-    "mtime": 1797705215.7359035,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4405332,
+    "seen": 1797707752.9693046,
     "ast_hash": "1bf51f5f6c61c5cd50c8a0dfadd3be63",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-transport().md": {
-    "mtime": 1797705215.7048812,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4419005,
+    "seen": 1797707752.9693046,
     "ast_hash": "83daa7e2314b3b65dbea0861c69368d5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-union().md": {
-    "mtime": 1797705215.7192323,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4419005,
+    "seen": 1797707752.9693046,
     "ast_hash": "8e8c326a1e236b567610a5f466e91f6e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dot-validate().md": {
-    "mtime": 1797705215.9436114,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.442906,
+    "seen": 1797707752.9693046,
     "ast_hash": "89d5b764f093695f565306d6bddd3761",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dquat.md": {
-    "mtime": 1797705216.119907,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.442906,
+    "seen": 1797707752.9693046,
     "ast_hash": "c60ec56b6c7e56e1a86a04c0c400b4d3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/duration.md": {
-    "mtime": 1797705216.0911815,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4439063,
+    "seen": 1797707752.9693046,
     "ast_hash": "47c21ebe4eb9a9a0d951bd8646e4e0ac",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dvec2_as_p.md": {
-    "mtime": 1797705216.1412234,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4439063,
+    "seen": 1797707752.9693046,
     "ast_hash": "c5da6ced52c27fbc8bc11acf97b3b48d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/dvec3_as_v.md": {
-    "mtime": 1797705216.073742,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.444906,
+    "seen": 1797707752.9693046,
     "ast_hash": "7378eb4db804a4cbd60f8b47350d3a69",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/engine.md": {
-    "mtime": 1797705216.1359057,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.444906,
+    "seen": 1797707752.9693046,
     "ast_hash": "88a0a663fa1b26f360ef501851684818",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/ensure.md": {
-    "mtime": 1797705216.092182,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.444906,
+    "seen": 1797707752.9693046,
     "ast_hash": "157ed159d40946428a580dbca953a9cd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/esModuleInterop.md": {
-    "mtime": 1797705215.7499034,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4459052,
+    "seen": 1797707752.9693046,
     "ast_hash": "f50febe17931f23d595f9e4c01ff8234",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/event.md": {
-    "mtime": 1797705216.1051803,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4459052,
+    "seen": 1797707752.9693046,
     "ast_hash": "e4b338750ba4b78d24b12a90fa57aa0e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/exact_sector_and_crease_cannot_be_replaced_with_face_anchors().md": {
-    "mtime": 1797705216.0184746,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4459052,
+    "seen": 1797707752.9693046,
     "ast_hash": "e0cae36f3002cd6f4023b05d821867d9",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/exclude.md": {
-    "mtime": 1797705215.7661543,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4472342,
+    "seen": 1797707752.9693046,
     "ast_hash": "03d7b53d893ad6b36af621cba8d5f13c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/execute().md": {
-    "mtime": 1797705215.5781467,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4472342,
+    "seen": 1797707752.9693046,
     "ast_hash": "3c02400a691b0cd2f494767041fb6233",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/export_scene().md": {
-    "mtime": 1797705215.587637,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4482393,
+    "seen": 1797707752.9693046,
     "ast_hash": "f366895488f6e3bb5e7c62c8ec61ba0b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/extracts_script_after_reasoning_and_fences().md": {
-    "mtime": 1797705215.841849,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4482393,
+    "seen": 1797707752.9693046,
     "ast_hash": "74026eceb62f857b1b4644cd9ccec3cb",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/face().md": {
-    "mtime": 1797705216.052428,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4482393,
+    "seen": 1797707752.9693046,
     "ast_hash": "681ae0fbb4355e87c9f4c01b91455323",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/feature().md": {
-    "mtime": 1797705216.0194745,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4482393,
+    "seen": 1797707752.9693046,
     "ast_hash": "db7c52d3d237ac8cfb9b8ce5fe0df34a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/finish_mesh().md": {
-    "mtime": 1797705215.5896368,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4496458,
+    "seen": 1797707752.9693046,
     "ast_hash": "c93740e18954ee4802274b36b2bef00d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/finish_schema().md": {
-    "mtime": 1797705216.0534332,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4496458,
+    "seen": 1797707752.9693046,
     "ast_hash": "fbb0d8d90e5a29e7b2b85b22091f5402",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/fixture().md": {
-    "mtime": 1797705216.0254734,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4506512,
+    "seen": 1797707752.9693046,
     "ast_hash": "3c4f916e3288d7c5077ae197043a6873",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/frame().md": {
-    "mtime": 1797705215.579147,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4506512,
+    "seen": 1797707752.9693046,
     "ast_hash": "f5b1658a1a4eeaa452900adcd7439ecb",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/frameScene().md": {
-    "mtime": 1797705215.5650847,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4506512,
+    "seen": 1797707752.9693046,
     "ast_hash": "743c340d43a6e6446036da8b5f88f909",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/framed_capture_ignores_blender_stdout().md": {
-    "mtime": 1797705215.8598204,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4506512,
+    "seen": 1797707752.9693046,
     "ast_hash": "669672457d3eb0f0e6916586819e8c73",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/fs.md": {
-    "mtime": 1797705216.1372173,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.452051,
+    "seen": 1797707752.9693046,
     "ast_hash": "0318ef766628f606891e62361768d5b2",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/generators_produce_closed_meshes_from_mixed_geometry().md": {
-    "mtime": 1797705216.0037715,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.452051,
+    "seen": 1797707752.9693046,
     "ast_hash": "9fce05fc2ce7179d79cf060748179b83",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/geometry.rs.md": {
-    "mtime": 1797705215.9898167,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4530566,
+    "seen": 1797707752.9693046,
     "ast_hash": "0cf905bda4e55974bd540f5c2f1e7d7e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/get.md": {
-    "mtime": 1797705216.106182,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4530566,
+    "seen": 1797707752.9693046,
     "ast_hash": "fcae20f0c1559f069ada8deff29f7c39",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/ground().md": {
-    "mtime": 1797705216.0264723,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4540567,
+    "seen": 1797707752.9693046,
     "ast_hash": "5baa04097a74f78f3af507c4e0e0af4e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/has().md": {
-    "mtime": 1797705216.0294752,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4550562,
+    "seen": 1797707752.9693046,
     "ast_hash": "e4d0c906d363a5986c4bf81558e68f9c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/hashlib.md": {
-    "mtime": 1797705216.124907,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4550562,
+    "seen": 1797707752.9693046,
     "ast_hash": "e47e8020136479c80563d5492c0da564",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/hashmap.md": {
-    "mtime": 1797705216.0750768,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4550562,
+    "seen": 1797707752.9693046,
     "ast_hash": "909c995c1594fde544a576fc73ffaf16",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/importlib_util.md": {
-    "mtime": 1797705216.125906,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4550562,
+    "seen": 1797707752.9693046,
     "ast_hash": "087e15e8bd70c90af08864ab39fbd675",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/include.md": {
-    "mtime": 1797705215.7675724,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4564123,
+    "seen": 1797707752.9693046,
     "ast_hash": "d60afcee39330a26b3f62f51dfa03f5d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/incremental.md": {
-    "mtime": 1797705215.7509043,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4564123,
+    "seen": 1797707752.9693046,
     "ast_hash": "2c822231fb436f84b65f10f69fe97836",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/infallible.md": {
-    "mtime": 1797705216.1071815,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4574165,
+    "seen": 1797707752.9693046,
     "ast_hash": "f92df034d401c7e37eb20caa79a25d10",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/inset().md": {
-    "mtime": 1797705216.0057712,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4574165,
+    "seen": 1797707752.9693046,
     "ast_hash": "f6c79c9bbe598220bf3b939cd64adf1c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/intent.rs.md": {
-    "mtime": 1797705216.0154371,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4574165,
+    "seen": 1797707752.9693046,
     "ast_hash": "92fe5ae9803e67a28e1d7fad23afdc62",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/isolatedModules.md": {
-    "mtime": 1797705215.7519033,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4574165,
+    "seen": 1797707752.9693046,
     "ast_hash": "c818a57d803d898110f0e28844599dbf",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/isolates_each_original_stage().md": {
-    "mtime": 1797705216.0304742,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4589107,
+    "seen": 1797707752.9693046,
     "ast_hash": "084a2a24e4351c314fed5a7eb87b1da0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/jsx.md": {
-    "mtime": 1797705215.7533774,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4589107,
+    "seen": 1797707752.9693046,
     "ast_hash": "0d313d3514b5ef54f811ece97bc4daaf",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/keepalive.md": {
-    "mtime": 1797705216.109182,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.459955,
+    "seen": 1797707752.9693046,
     "ast_hash": "3e1d1b99448cdcf1d6bfe366ab24af07",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/keeps_sector_and_crease_specificity().md": {
-    "mtime": 1797705216.031474,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.459955,
+    "seen": 1797707752.9693046,
     "ast_hash": "6810045affab52fa27ee2dccbc4c2eab",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/kefdomain.md": {
-    "mtime": 1797705215.828849,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.459955,
+    "seen": 1797707752.9693046,
     "ast_hash": "fda6fa500a0581c789ac2ba53499845a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/lathe().md": {
-    "mtime": 1797705215.9446113,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4611921,
+    "seen": 1797707752.9693046,
     "ast_hash": "fa939586bf9d7fb7b1ec4dd2bc6c563c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/lathe_hollow_shell_and_solid_have_closed_consistent_winding().md": {
-    "mtime": 1797705215.94561,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4611921,
+    "seen": 1797707752.9693046,
     "ast_hash": "470418562d97f5fdead99b80ec8f6b62",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/layout.tsx.md": {
-    "mtime": 1797705215.8085058,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4611921,
+    "seen": 1797707752.9693046,
     "ast_hash": "bfc6eb5a079cb0baad7be313a716044f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/lib.md": {
-    "mtime": 1797705215.7543836,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.462338,
+    "seen": 1797707752.9693046,
     "ast_hash": "523e3d8b39ebbad774ac71eb66bc807f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/link_shot().md": {
-    "mtime": 1797705215.5927596,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.462338,
+    "seen": 1797707752.9693046,
     "ast_hash": "c13382da7f94acbfd1136e7597cfd5a0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/list().md": {
-    "mtime": 1797705216.0544343,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.462338,
+    "seen": 1797707752.9693046,
     "ast_hash": "0e82b0228eb85298459fc951db8cbc33",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/load_baseline().md": {
-    "mtime": 1797705215.6677969,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.462338,
+    "seen": 1797707752.9693046,
     "ast_hash": "14c08e5da15c38299bb0ba6819b0790e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/loft().md": {
-    "mtime": 1797705216.0057712,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4658227,
+    "seen": 1797707752.9693046,
     "ast_hash": "164131a6f7200f8f6964e1bf03f94cb1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/lucide-react.md": {
-    "mtime": 1797705215.8033204,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4658227,
+    "seen": 1797707752.9693046,
     "ast_hash": "4cc18b1a67ed6d18259cf7ab205c7c32",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/lucide-react@0.577.0.md": {
-    "mtime": 1797705215.7980244,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4658227,
+    "seen": 1797707752.9693046,
     "ast_hash": "9e5acc3784941809e1c629759d7d5b4d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/main().md": {
-    "mtime": 1797705215.6904817,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4658227,
+    "seen": 1797707752.9693046,
     "ast_hash": "933e7f68237b6c1f8dbbc1c69b9da463",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/main.rs.md": {
-    "mtime": 1797705215.8653052,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4673276,
+    "seen": 1797707752.9693046,
     "ast_hash": "60269d4e5e46a668e2c47b8b7f106472",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/material().md": {
-    "mtime": 1797705215.5811467,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4673276,
+    "seen": 1797707752.9693046,
     "ast_hash": "fe498de14288f99362c94a8fcc3ecb3c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/math.md": {
-    "mtime": 1797705216.126906,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4673276,
+    "seen": 1797707752.9693046,
     "ast_hash": "00d923e3824bf50f7eb1d5d78b958ea7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/mathutils.md": {
-    "mtime": 1797705216.1279056,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4683335,
+    "seen": 1797707752.9693046,
     "ast_hash": "ada22a5a860a22520e7d75ec2e3de64d",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/measure().md": {
-    "mtime": 1797705215.668998,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4683335,
+    "seen": 1797707752.9693046,
     "ast_hash": "ba68839ee373a23d7a1bed8abcda71fd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/metadata.md": {
-    "mtime": 1797705215.8090415,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4683335,
+    "seen": 1797707752.9693046,
     "ast_hash": "84a4f5aed5999bb0458c367411a8a4dc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/metric().md": {
-    "mtime": 1797705215.5700848,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4696367,
+    "seen": 1797707752.9693046,
     "ast_hash": "8a95aa9b05c6969e068008a9abddac69",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/module.md": {
-    "mtime": 1797705215.7553823,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4696367,
+    "seen": 1797707752.9693046,
     "ast_hash": "745a7ac5dd3cb181fcdbeab7cf207e3a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/moduleResolution.md": {
-    "mtime": 1797705215.7568257,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4696367,
+    "seen": 1797707752.9693046,
     "ast_hash": "13165f130ea07017673aba234b014437",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/mutation().md": {
-    "mtime": 1797705215.9181864,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4707198,
+    "seen": 1797707752.9693046,
     "ast_hash": "ec1dfd7f8040ebb1949c856a344bb2d0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/name.md": {
-    "mtime": 1797705215.7771068,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4707198,
+    "seen": 1797707752.9693046,
     "ast_hash": "f90621d3800b5fe8dbc6adae71b72fff",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/needs_exposure_revision().md": {
-    "mtime": 1797705215.7028754,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.471725,
+    "seen": 1797707752.9693046,
     "ast_hash": "9d56c4e736d4d5e5bc0877e79957d69b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/next-env.d.ts.md": {
-    "mtime": 1797705215.8214602,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.471725,
+    "seen": 1797707752.9693046,
     "ast_hash": "86c078fe6825b908ed58aa8cf2481e4b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/next.config.ts.md": {
-    "mtime": 1797705215.810455,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.471725,
+    "seen": 1797707752.9693046,
     "ast_hash": "ce8df31d491d16821882b8af35fc9e43",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/next.md": {
-    "mtime": 1797705215.8144612,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4727244,
+    "seen": 1797707752.9693046,
     "ast_hash": "c93b35e301d57957a649a78d139da004",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/next@16.5.3.md": {
-    "mtime": 1797705215.8134604,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4727244,
+    "seen": 1797707752.9705718,
     "ast_hash": "2ee96c8b5c1db400c0fb2533c99e8491",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/noEmit.md": {
-    "mtime": 1797705215.7581415,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4727244,
+    "seen": 1797707752.9705718,
     "ast_hash": "0fa11995e934db077d699bfec2e60d24",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/number().md": {
-    "mtime": 1797705216.055434,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4737246,
+    "seen": 1797707752.9705718,
     "ast_hash": "d24adf603ab553483e2857fdbbf524e3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/number.md": {
-    "mtime": 1797705215.795026,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4737246,
+    "seen": 1797707752.9705718,
     "ast_hash": "d6a4ada05856d2c80a7832ff8b82cf43",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/object().md": {
-    "mtime": 1797705216.056434,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4737246,
+    "seen": 1797707752.9705718,
     "ast_hash": "77bd8b8754e52c592e45af0063f4fea3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/open_loop().md": {
-    "mtime": 1797705216.0081787,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4748871,
+    "seen": 1797707752.9705718,
     "ast_hash": "f9e07eceee042c453f629211a72c09db",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/openoptions.md": {
-    "mtime": 1797705216.1392236,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4748871,
+    "seen": 1797707752.9705718,
     "ast_hash": "8bba5caf25cf0d8d271468924d4875c1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/ordering.md": {
-    "mtime": 1797705216.0760813,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.476277,
+    "seen": 1797707752.9705718,
     "ast_hash": "30aeb9b287f64b6acc1568ea05ffa52c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/os.md": {
-    "mtime": 1797705216.1289048,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.476277,
+    "seen": 1797707752.9705718,
     "ast_hash": "14eb05e12a65682774021f5c6af44dc2",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/package.json.md": {
-    "mtime": 1797705215.7685785,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.476277,
+    "seen": 1797707752.9705718,
     "ast_hash": "346c12f65e5b36395f7d3a2af0be7334",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/page.tsx.md": {
-    "mtime": 1797705215.7899754,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4772816,
+    "seen": 1797707752.9705718,
     "ast_hash": "52c8261ed4b722fea3f68a9ff990f8cd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/page_four_weighted_distance_and_pin().md": {
-    "mtime": 1797705215.9506257,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4772816,
+    "seen": 1797707752.9705718,
     "ast_hash": "27fd6a26d8c9b28c9208b33ca92b9a16",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/pair().md": {
-    "mtime": 1797705216.057434,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.478287,
+    "seen": 1797707752.9705718,
     "ast_hash": "4f157191be81353a1cfd20724fba6426",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/parse().md": {
-    "mtime": 1797705216.033476,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.478287,
+    "seen": 1797707752.9705718,
     "ast_hash": "b299d55b473e08d8485ae759f7a87997",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/path.md": {
-    "mtime": 1797705216.0931816,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4792867,
+    "seen": 1797707752.9705718,
     "ast_hash": "262505b08b15134f047f464bd29bbc76",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/pathbuf.md": {
-    "mtime": 1797705216.0941818,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4792867,
+    "seen": 1797707752.9705718,
     "ast_hash": "edd30c7728cd59050aa9ac8c542c0c0c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/pathlib.md": {
-    "mtime": 1797705216.130906,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4792867,
+    "seen": 1797707752.9705718,
     "ast_hash": "f9a863c9fb29225991a0a315b1dfb84b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/phases.md": {
-    "mtime": 1797705215.796026,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.480286,
+    "seen": 1797707752.9705718,
     "ast_hash": "85667296272854fa7ca6edfeaedf04a7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/placement.rs.md": {
-    "mtime": 1797705215.9331577,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.480286,
+    "seen": 1797707752.9705718,
     "ast_hash": "afdf4360224ddf4d1d40ab2e44413fc8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/plan().md": {
-    "mtime": 1797705216.0594342,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4812858,
+    "seen": 1797707752.9705718,
     "ast_hash": "0787bb6039b04c545a8aa5846d1391ef",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/plugins.md": {
-    "mtime": 1797705215.7591474,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4812858,
+    "seen": 1797707752.9705718,
     "ast_hash": "3422fb719f32ba44d3dddb6a69d884aa",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/polygon().md": {
-    "mtime": 1797705216.0091794,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4822848,
+    "seen": 1797707752.9705718,
     "ast_hash": "fd53d239eee386f77b50d31dfd7c9dc5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/post.md": {
-    "mtime": 1797705216.1101818,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4822848,
+    "seen": 1797707752.9705718,
     "ast_hash": "98e85c52608c8b43cb955daa2fdfd3ce",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/prism().md": {
-    "mtime": 1797705215.952625,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4822848,
+    "seen": 1797707752.9705718,
     "ast_hash": "1500fe0d5e9442664e4ff90d7d33c62a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/private.md": {
-    "mtime": 1797705215.7781067,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4822848,
+    "seen": 1797707752.9705718,
     "ast_hash": "778b9a083d8f84b13622da18918b9d71",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/project().md": {
-    "mtime": 1797705215.9536242,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.483788,
+    "seen": 1797707752.9705718,
     "ast_hash": "ccaa2895eabdabd508dbaf4c8a22a2a1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/proposal().md": {
-    "mtime": 1797705216.0615122,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.483788,
+    "seen": 1797707752.9705718,
     "ast_hash": "3267ad69f9319a9ebf7ef81b15cfa195",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/python().md": {
-    "mtime": 1797705215.8428483,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.483788,
+    "seen": 1797707752.9705718,
     "ast_hash": "3177162876b27a22fdba3052def64fd5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/random.md": {
-    "mtime": 1797705216.1319072,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4847937,
+    "seen": 1797707752.9705718,
     "ast_hash": "b26ee73cf8b5dbf9f84ab58e29b2ef42",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/ranks_connected_drafts_above_detached_ones().md": {
-    "mtime": 1797705215.8438482,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4847937,
+    "seen": 1797707752.9705718,
     "ast_hash": "00282417dcf394a59cc9b58ccb84b469",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/react-dom.md": {
-    "mtime": 1797705215.8059242,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4857924,
+    "seen": 1797707752.9705718,
     "ast_hash": "5dc22cf8a4e32bac406b64c3e9018fdb",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/react-dom@19.2.0.md": {
-    "mtime": 1797705215.8011847,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4857924,
+    "seen": 1797707752.9705718,
     "ast_hash": "56cae519448917e6677134a4fb721c82",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/react.md": {
-    "mtime": 1797705215.8048816,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4857924,
+    "seen": 1797707752.9705718,
     "ast_hash": "b4c83f2e2de26bc0a8a0dcbdaef1ccb3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/react@19.2.0.md": {
-    "mtime": 1797705215.800026,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4857924,
+    "seen": 1797707752.9705718,
     "ast_hash": "d084f857ab2d9f33a48fc457c1d72001",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/refstylesheetwebappglobals.css.md": {
-    "mtime": 1797705216.0801759,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.487296,
+    "seen": 1797707752.9705718,
     "ast_hash": "d2e215aec46cd9435bfcaf1a9f3385e6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/render().md": {
-    "mtime": 1797705215.6720023,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.487296,
+    "seen": 1797707752.9705718,
     "ast_hash": "ea5a800735ba5388f7157edb0c4f00ba",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/render_shot().md": {
-    "mtime": 1797705215.590638,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4883015,
+    "seen": 1797707752.9705718,
     "ast_hash": "59ccc675afde178daa0f3a7cfc6b21dc",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/reports_separated_meshes_and_respects_precision().md": {
-    "mtime": 1797705215.8468492,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4883015,
+    "seen": 1797707752.9705718,
     "ast_hash": "e6d2385aa1eb44b23c4792acd6d7e609",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/resolve().md": {
-    "mtime": 1797705216.0347924,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4883015,
+    "seen": 1797707752.9705718,
     "ast_hash": "b6719e1055db3119bda46d98d8f7cefd",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/resolveJsonModule.md": {
-    "mtime": 1797705215.7601519,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4893007,
+    "seen": 1797707752.9705718,
     "ast_hash": "c463e80c45fc8b4cb288ea1b323bc4ab",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/restyle().md": {
-    "mtime": 1797705215.5937598,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4893007,
+    "seen": 1797707752.9705718,
     "ast_hash": "d46d31c492e1a76ec45e86a0f016f4ff",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/result.md": {
-    "mtime": 1797705216.0780818,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4903,
+    "seen": 1797707752.9705718,
     "ast_hash": "415d93c66bca26c4b50b074d943ea275",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/review().md": {
-    "mtime": 1797705216.0625186,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4903,
+    "seen": 1797707752.9705718,
     "ast_hash": "aff10f07b87e64d6c0dd321c75db0009",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/round4().md": {
-    "mtime": 1797705215.8488486,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4913018,
+    "seen": 1797707752.9705718,
     "ast_hash": "18e09fca900f472662cab7ff6781d3a4",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/round_vec().md": {
-    "mtime": 1797705215.8498485,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4913018,
+    "seen": 1797707752.9705718,
     "ast_hash": "050844bd0e7f581e735c6f1bea4da753",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/router.md": {
-    "mtime": 1797705216.1111808,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4913018,
+    "seen": 1797707752.9705718,
     "ast_hash": "3143b467c70c2e095b2ee868d5df0d07",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/scene.py.md": {
-    "mtime": 1797705215.9723163,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4923017,
+    "seen": 1797707752.9705718,
     "ast_hash": "7c7d3e1a8f1dd0875448afcbed1092c3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/scripts.md": {
-    "mtime": 1797705215.8244596,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4923017,
+    "seen": 1797707752.9705718,
     "ast_hash": "4228c2cda5024647c0ca672740938da3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/sector().md": {
-    "mtime": 1797705216.0367978,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.493301,
+    "seen": 1797707752.9705718,
     "ast_hash": "89847bfd3814166f5935ee0c0f859574",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/send().md": {
-    "mtime": 1797705215.5720856,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.493301,
+    "seen": 1797707752.9705718,
     "ast_hash": "3a0783b018caae56d0b18fff1edebbd0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/serialize.md": {
-    "mtime": 1797705216.079081,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.493301,
+    "seen": 1797707752.9705718,
     "ast_hash": "a041f5020097e571b412b17f34475551",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/set_material().md": {
-    "mtime": 1797705215.5947595,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4943001,
+    "seen": 1797707752.9705718,
     "ast_hash": "37984c948af880b0aee0caaad178cd71",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/shot().md": {
-    "mtime": 1797705216.0655184,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4943001,
+    "seen": 1797707752.9705718,
     "ast_hash": "f7dd2fe3392a9d6956338310c241ed1a",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/skipLibCheck.md": {
-    "mtime": 1797705215.7611473,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4952998,
+    "seen": 1797707752.9705718,
     "ast_hash": "45881029edb771c2e7083c4b0e1dda1b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/sleep.md": {
-    "mtime": 1797705216.0951815,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4952998,
+    "seen": 1797707752.9705718,
     "ast_hash": "9c36931dfdb5653240836c61ce064016",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/solid().md": {
-    "mtime": 1797705215.5821462,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4952998,
+    "seen": 1797707752.9705718,
     "ast_hash": "9e8e2f0926ef03bbe7eb206e323ea01e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/solve().md": {
-    "mtime": 1797705215.96742,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4952998,
+    "seen": 1797707752.9705718,
     "ast_hash": "bd536a6c018c451a1af9d968d2881061",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/span_uses_both_required_ends_and_derives_height().md": {
-    "mtime": 1797705216.037798,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4965863,
+    "seen": 1797707752.9705718,
     "ast_hash": "2c662ba9458e0b82c3d6656da3113fc1",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/spatial.rs.md": {
-    "mtime": 1797705215.7098799,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4970903,
+    "seen": 1797707752.9705718,
     "ast_hash": "9c780443034351ce9779f3a18bac4ea0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/sphere().md": {
-    "mtime": 1797705215.9688318,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4970903,
+    "seen": 1797707752.9705718,
     "ast_hash": "71765aae2058f7fe46558d573a71583f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/sse.md": {
-    "mtime": 1797705216.1131802,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.4970903,
+    "seen": 1797707752.9705718,
     "ast_hash": "69c52090605d15f12a6fc65a2cdc0fb6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/stage().md": {
-    "mtime": 1797705216.0665185,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.498312,
+    "seen": 1797707752.9705718,
     "ast_hash": "002552dc142813f5284c356c8fe0d2a7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/stage_brief().md": {
-    "mtime": 1797705216.0407975,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.498312,
+    "seen": 1797707752.9705718,
     "ast_hash": "1c1c4c05743f2992df6284839dcca7a6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/standard.md": {
-    "mtime": 1797705216.0971806,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.499318,
+    "seen": 1797707752.9705718,
     "ast_hash": "41ab354a2a5ba1771c554eaebded5219",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/start().md": {
-    "mtime": 1797705215.919449,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.499318,
+    "seen": 1797707752.9705718,
     "ast_hash": "cc102e5b3988e0866b50a0a54e0b1bc7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/start.md": {
-    "mtime": 1797705215.8278427,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.499318,
+    "seen": 1797707752.9705718,
     "ast_hash": "4a02ddae562d31de29f527c701554cdf",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/start_mcp.py.md": {
-    "mtime": 1797705215.9743068,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5003166,
+    "seen": 1797707752.9705718,
     "ast_hash": "6c20c54c72a8481bdb2e6217579632da",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/stop().md": {
-    "mtime": 1797705215.9206457,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5003166,
+    "seen": 1797707752.9705718,
     "ast_hash": "26ae8a38d2f81918147eebd1d12c7203",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/strict.md": {
-    "mtime": 1797705215.764147,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5003166,
+    "seen": 1797707752.9705718,
     "ast_hash": "cf68590ac4eba1fde8e2c60eb0eec675",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/string().md": {
-    "mtime": 1797705216.067518,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.501318,
+    "seen": 1797707752.9705718,
     "ast_hash": "f0d8d5c1bcc17b6ac2c92dbe1e661bf6",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/studio.rs.md": {
-    "mtime": 1797705215.9785056,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.501318,
+    "seen": 1797707752.9705718,
     "ast_hash": "c61c3422b42038adc1a56cef1e7cb233",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/studio_schema.rs.md": {
-    "mtime": 1797705216.0447981,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.502317,
+    "seen": 1797707752.9705718,
     "ast_hash": "7cb79916e6f5cc421d1ffb01b142fc48",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/super.md": {
-    "mtime": 1797705216.098181,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.502317,
+    "seen": 1797707752.9705718,
     "ast_hash": "3e6cd115720c5fc06e7b6dbba8c7cf59",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/sweep().md": {
-    "mtime": 1797705216.0114315,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.502317,
+    "seen": 1797707752.9705718,
     "ast_hash": "2de6afdfecffc8b8932e243f66a11995",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/sys.md": {
-    "mtime": 1797705216.1329074,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.502317,
+    "seen": 1797707752.9705718,
     "ast_hash": "a270ca5023598f13f5c56bd80d1999c3",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/systemtime.md": {
-    "mtime": 1797705216.1141808,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5035648,
+    "seen": 1797707752.9705718,
     "ast_hash": "cd4faee3de1f705c6ea178a4eb7894cf",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/tag().md": {
-    "mtime": 1797705216.0685172,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5035648,
+    "seen": 1797707752.9705718,
     "ast_hash": "c0bc8dec4fd38dc593886a4d49db06ff",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/target.md": {
-    "mtime": 1797705215.7651472,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5035648,
+    "seen": 1797707752.9705718,
     "ast_hash": "6c8351e1cdcb2e533a4b8e5621118dd8",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/tcpstream.md": {
-    "mtime": 1797705216.0991802,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5046794,
+    "seen": 1797707752.9705718,
     "ast_hash": "c0c537cd01f1f40b782b879c1598543e",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/terms().md": {
-    "mtime": 1797705216.0417995,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5046794,
+    "seen": 1797707752.9705718,
     "ast_hash": "dccd5e910f82506a660660be625dcbd0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/three.md": {
-    "mtime": 1797705215.8069499,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5056784,
+    "seen": 1797707752.9705718,
     "ast_hash": "d5566773d4806f1b36995e5f96c6b936",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/three@0.183.0.md": {
-    "mtime": 1797705215.802216,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5056784,
+    "seen": 1797707752.9705718,
     "ast_hash": "138f0cb20cdbb7af2914cdf36177fe02",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/timeout.md": {
-    "mtime": 1797705216.10018,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5056784,
+    "seen": 1797707752.9705718,
     "ast_hash": "7fe3f6f129e06e9f5069bba9da8420a5",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/traceback.md": {
-    "mtime": 1797705216.133908,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.506988,
+    "seen": 1797707752.9705718,
     "ast_hash": "620e2eecee8181f296cb1631dd6d3e36",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/tsconfig.json.md": {
-    "mtime": 1797705215.7459044,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.506988,
+    "seen": 1797707752.9705718,
     "ast_hash": "35109d4b87c3ff5d39f8b8aea5389ccf",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/types.ts.md": {
-    "mtime": 1797705215.7869766,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.506988,
+    "seen": 1797707752.9705718,
     "ast_hash": "e0b37ebaba36ee9290682c717227af0f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/typescript.md": {
-    "mtime": 1797705215.785959,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5079935,
+    "seen": 1797707752.9705718,
     "ast_hash": "212195dc8c38c5ba97ffd4efd978a28f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/typescript@5.md": {
-    "mtime": 1797705215.776107,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5079935,
+    "seen": 1797707752.9705718,
     "ast_hash": "90a69eebae55c5dd7523d7619c145445",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/unix_epoch.md": {
-    "mtime": 1797705216.1151812,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5089948,
+    "seen": 1797707752.9705718,
     "ast_hash": "e45929fe1b938512c280646665999a9c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/validate().md": {
-    "mtime": 1797705216.0124362,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5089948,
+    "seen": 1797707752.9705718,
     "ast_hash": "1396b4fa6d9f339f72f979545881a347",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/vecdeque.md": {
-    "mtime": 1797705216.116181,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5099933,
+    "seen": 1797707752.9705718,
     "ast_hash": "a99d2b03c426cb9ba7d3fd48e5f11cc0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/verify_append().md": {
-    "mtime": 1797705215.5957592,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5099933,
+    "seen": 1797707752.9705718,
     "ast_hash": "e79e5a4db6f4edd81d85a8adfc8db5b0",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/version.md": {
-    "mtime": 1797705215.779108,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5099933,
+    "seen": 1797707752.9705718,
     "ast_hash": "2665c22e126fb2f6cafd1f4338d10a9b",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/viewport.tsx.md": {
-    "mtime": 1797705215.788977,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5109935,
+    "seen": 1797707752.9705718,
     "ast_hash": "641e359dc2e458a7abd9db1ad437d8a9",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/watch.md": {
-    "mtime": 1797705216.117666,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5109935,
+    "seen": 1797707752.9705718,
     "ast_hash": "0729b73cce13a00bbb0f0e0f494cdc0f",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/web_next_types_root_params_d.md": {
-    "mtime": 1797705216.081182,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5109935,
+    "seen": 1797707752.9705718,
     "ast_hash": "9dbf0bcc56cfc437b95f127d41a77e14",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/web_next_types_routes_d.md": {
-    "mtime": 1797705216.084182,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.512047,
+    "seen": 1797707752.9705718,
     "ast_hash": "d1017272a32175d8a8774a540ec5e0f7",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/write.md": {
-    "mtime": 1797705216.1402237,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.512047,
+    "seen": 1797707752.9705718,
     "ast_hash": "a08714baaad2d56b70cc90ca841dd99c",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/xyz().md": {
-    "mtime": 1797705215.5740855,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5130525,
+    "seen": 1797707752.9705718,
     "ast_hash": "d2c5884c2ed5f93961d75481f5e429ce",
     "semantic_hash": ""
   },
   "YOUR_VAULT_PATH/KefDomainV3/Graphify/xyz()_1.md": {
-    "mtime": 1797705216.069518,
-    "seen": 1797706142.0514581,
+    "mtime": 1797707748.5130525,
+    "seen": 1797707752.9705718,
     "ast_hash": "043102508e4049f9a1d9ee3711269a85",
     "semantic_hash": ""
   },
   "web/AGENTS.md": {
-    "mtime": 1797545717.0140114,
-    "seen": 1797706142.0514581,
-    "ast_hash": "52c86b72e163b3f31eb1ecba5472250d",
+    "mtime": 1797707744.8829377,
+    "seen": 1797707752.9705718,
+    "ast_hash": "e5ee48ddba35640e45aecd48ef89d3a8",
     "semantic_hash": ""
   },
   "web/app/icon.svg": {
