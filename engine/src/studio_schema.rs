@@ -32,6 +32,32 @@ pub fn plan() -> Value {
     )
 }
 
+pub fn art_direction() -> Value {
+    let light = object(
+        &["position", "target", "power", "size", "rgb"],
+        json!({
+            "position":xyz(),"target":xyz(),"power":number(),"size":number(),"rgb":xyz()
+        }),
+    );
+    object(
+        &["blueprint", "view", "lens", "margin", "lights", "connected"],
+        json!({
+            "blueprint":string(),"view":xyz(),"lens":number(),"margin":{"type":"number","minimum":1},"connected":{"type":"boolean"},
+            "lights":{"type":"array","items":light,"minItems":1}
+        }),
+    )
+}
+
+pub fn art_review() -> Value {
+    object(
+        &["score", "accepted", "feedback", "lesson", "view"],
+        json!({
+            "score":{"type":"integer","minimum":0,"maximum":100},"accepted":{"type":"boolean"},
+            "feedback":string(),"lesson":string(),"view":xyz()
+        }),
+    )
+}
+
 fn face() -> Value {
     json!({"enum":["top","bottom","left","right","front","back"]})
 }

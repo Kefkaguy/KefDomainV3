@@ -20,6 +20,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use tokio::sync::{Mutex, watch};
 
+mod artist;
 mod blender;
 mod geometry;
 mod intent;
@@ -303,6 +304,13 @@ impl App {
     }
 
     async fn run(&self, request: JobRequest) -> Result<String> {
+        if request.native {
+            let world = {
+                let _lock = self.exchange.lock().await;
+                self.refresh().await?
+            };
+            return self.artist(&request, &world.scene, true).await;
+        }
         if request.studio {
             return self.run_studio(request).await;
         }
@@ -702,6 +710,8 @@ struct JobRequest {
     max_steps: usize,
     #[serde(default)]
     studio: bool,
+    #[serde(default)]
+    native: bool,
 }
 
 #[derive(Debug)]
@@ -732,6 +742,12 @@ async fn start(
 ) -> Result<StatusCode, ApiError> {
     mutation(&headers)?;
     request.prompt = request.prompt.trim().to_owned();
+    if request.native && std::env::var_os("KEF_BLENDER_EXE").is_none() {
+        return Err(ApiError(
+            StatusCode::BAD_REQUEST,
+            "Enable native Blender scripts with -NativeArt when launching KefDomain".into(),
+        ));
+    }
     if request.prompt.is_empty()
         || request.prompt.chars().count() > 4_000
         || !(1e-8..=0.1).contains(&request.precision)
@@ -857,6 +873,24 @@ async fn main() -> Result<()> {
         cancel,
         exchange: Mutex::new(()),
     });
+    if let Some(brief) = std::env::args().nth(1).filter(|arg| arg == "--art") {
+        let prompt = std::env::args().skip(2).collect::<Vec<_>>().join(" ");
+        ensure!(!prompt.trim().is_empty(), "Supply a brief after {brief}");
+        let request = JobRequest {
+            prompt,
+            precision: 1e-5,
+            max_steps: 6,
+            studio: false,
+            native: true,
+        };
+        let scene = Scene {
+            name: "Empty".into(),
+            digest: String::new(),
+            objects: vec![],
+        };
+        println!("{}", app.artist(&request, &scene, false).await?);
+        return Ok(());
+    }
     let router = Router::new()
         .route("/status",get(|State(app):State<Arc<App>>|async move { Json(app.status(None).2) }))
         .route("/events",get(|State(app):State<Arc<App>>|async move {

@@ -51,14 +51,14 @@ impl Bounds {
     }
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, Serialize, Debug)]
 pub struct Scene {
     pub name: String,
     pub digest: String,
     pub objects: Vec<Mesh>,
 }
 
-#[derive(Deserialize, Debug)]
+#[derive(Deserialize, Serialize, Debug)]
 pub struct Mesh {
     pub name: String,
     pub vertices: Vec<V>,

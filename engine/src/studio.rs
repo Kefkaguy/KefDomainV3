@@ -242,13 +242,13 @@ struct BuildRun<'a> {
     limit: usize,
 }
 
-struct Archive {
-    directory: PathBuf,
+pub(crate) struct Archive {
+    pub(crate) directory: PathBuf,
     trace: BufWriter<File>,
 }
 
 impl Archive {
-    fn open() -> Result<Self> {
+    pub(crate) fn open() -> Result<Self> {
         let root = PathBuf::from(
             std::env::var_os("KEF_STUDIO_DIR").unwrap_or_else(|| ".runtime/studio".into()),
         );
@@ -264,10 +264,10 @@ impl Archive {
             trace: BufWriter::new(file),
         })
     }
-    fn path(&self, name: &str) -> PathBuf {
+    pub(crate) fn path(&self, name: &str) -> PathBuf {
         self.directory.join(name)
     }
-    fn record(&mut self, value: Value) -> Result<()> {
+    pub(crate) fn record(&mut self, value: Value) -> Result<()> {
         serde_json::to_writer(&mut self.trace, &value)?;
         self.trace.write_all(b"\n")?;
         self.trace.flush()?;
