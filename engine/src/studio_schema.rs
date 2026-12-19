@@ -22,12 +22,13 @@ fn xyz() -> Value {
     list(number(), 3, 3)
 }
 
-pub fn plan() -> Value {
+pub fn plan(stage_limit: usize) -> Value {
     object(
         &["title", "visual_direction", "stages"],
         json!({
-            "title":string(),"visual_direction":string(),
-            "stages":list(stage(),1,24)
+            "title":{"type":"string","maxLength":120},
+            "visual_direction":{"type":"string","maxLength":480},
+            "stages":list(stage(),1,stage_limit)
         }),
     )
 }

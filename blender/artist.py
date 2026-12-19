@@ -53,6 +53,8 @@ def solid(name, center, size, mat, bevel=0, rotation=(0, 0, 0), sides=0):
 
 def beam(name, a, b, width, depth, mat, bevel=0, sides=0):
     a, b = Vector(a), Vector(b)
+    if (b - a).length < 1e-6:
+        raise ValueError(f"beam {name} has identical endpoints {tuple(a)}")
     obj = solid(name, (a+b)/2, (width, depth, (b-a).length), mat, bevel, sides=sides)
     obj.rotation_euler = (b-a).to_track_quat("Z", "Y").to_euler()
     return obj

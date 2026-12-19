@@ -285,15 +285,26 @@ fn lathe(profile: Profile) -> Result<Geometry> {
         "A lathe needs 3–48 profile points and 8–96 radial segments"
     );
     ensure!(
-        points.iter().flatten().all(|x| (0.0..=1.0).contains(x)),
-        "Profile coordinates must be normalized to 0–1"
+        points
+            .iter()
+            .all(|p| p[0].is_finite() && p[1].is_finite() && p[1] >= 0.0),
+        "Profile coordinates must be finite with non-negative radius"
     );
+    let min_h = points.iter().map(|p| p[0]).fold(f64::INFINITY, f64::min);
+    let max_h = points
+        .iter()
+        .map(|p| p[0])
+        .fold(f64::NEG_INFINITY, f64::max);
+    let max_r = points.iter().map(|p| p[1]).fold(0.0_f64, f64::max);
     ensure!(
-        points.iter().any(|p| p[0] == 0.0)
-            && points.iter().any(|p| p[0] == 1.0)
-            && points.iter().any(|p| p[1] == 1.0),
-        "Profile must reach height 0 and 1 and radius 1"
+        max_h > min_h && max_r > 0.0,
+        "Profile must span a positive height and radius"
     );
+    let span_h = max_h - min_h;
+    for p in &mut points {
+        p[0] = (p[0] - min_h) / span_h;
+        p[1] /= max_r;
+    }
     let edges = points
         .iter()
         .copied()
